@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>六级四级词汇</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3a56e8">
+<link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#f2f4f8;--sf:#fff;--ink:#172036;--sub:#5d6882;--line:#e1e5ee;--ac:#3a56e8;--acs:#e8ecfd;--jade:#0e9f83;--amb:#e49b1a;--chip:#e8ecf7;--sh:0 1px 2px rgba(23,32,54,.06),0 8px 24px rgba(23,32,54,.06);
+--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Noto Serif SC","Songti SC",serif;--sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1220;--sf:#171c2e;--ink:#e9ecf6;--sub:#9aa3bd;--line:#262d45;--ac:#8aa0ff;--acs:#222a4d;--jade:#3ccfa8;--amb:#f0b74a;--chip:#20263d;--sh:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#app{height:100%;display:grid;grid-template-columns:76px 390px 1fr;grid-template-rows:100%}
+nav{background:var(--sf);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0}
+nav .logo{font:700 20px var(--serif);color:var(--ac);margin-bottom:14px}
+nav button{width:60px;padding:9px 0;border-radius:14px;color:var(--sub);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:var(--acs);color:var(--ac);font-weight:600}
+.pane{min-height:0;overflow:auto;background:var(--bg)}
+#lp{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--sf)}
+.top{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.top h1{font:700 22px var(--serif);margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.top h1 small{font:400 12px var(--sans);color:var(--sub)}
+.search{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;font:inherit;color:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 0}
+.chip{flex:none;padding:4px 11px;border-radius:99px;background:var(--chip);color:var(--sub);font-size:13px}
+.chip.on{background:var(--ac);color:#fff}
+.chips select{flex:none;border:0;background:var(--chip);color:var(--sub);border-radius:99px;padding:5px 10px;font:inherit;font-size:13px}
+#list{flex:1;overflow:auto;overscroll-behavior:contain}
+.row{display:flex;gap:10px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;text-align:left}
+.row:hover{background:var(--bg)}.row.sel{background:var(--acs)}
+.row .w{font:600 17px var(--serif)}.row .m{color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .mid{flex:1;min-width:0}.dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);flex:none}.dot.k{background:var(--jade);border-color:var(--jade)}
+.st{color:var(--amb);font-size:14px}
+.empty{padding:40px 24px;color:var(--sub);text-align:center}
+/* detail */
+#dp{padding:0;position:relative}
+.dwrap{max-width:720px;margin:0 auto;padding:22px 24px 80px}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:18px}.bar .sp{flex:1}
+.ib{width:40px;height:40px;border-radius:12px;background:var(--sf);display:grid;place-items:center;box-shadow:var(--sh);color:var(--sub)}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ib.on{color:var(--amb)}.ib.on svg{fill:currentColor}
+.ib.ok.on{background:var(--jade);color:#fff}
+.hw{font:700 44px/1.1 var(--serif);letter-spacing:-.01em;margin:0 0 10px;word-break:break-word}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.bd{font-size:12px;padding:1px 9px;border-radius:99px;background:var(--acs);color:var(--ac)}
+.bd.six{background:var(--amb);color:#fff}
+.ph{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.pb{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border-radius:99px;background:var(--sf);box-shadow:var(--sh);font:15px var(--serif);color:var(--sub)}
+.pb svg{width:16px;height:16px;stroke:var(--ac);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pb b{font:600 12px var(--sans);color:var(--ink)}.pb:active{transform:scale(.97)}
+.sec{margin-top:22px}.sec h3{margin:0 0 8px;font-size:14px;color:var(--sub);font-weight:600}
+.card{background:var(--sf);border-radius:16px;padding:6px 18px;box-shadow:var(--sh)}
+.mean{padding:12px 0;border-bottom:1px solid var(--line)}.mean:last-child{border:0}
+.mean .pos{font:italic 600 14px var(--serif);color:var(--ac);margin-right:8px}.mean .cn{font-size:17px}
+.mean .en{color:var(--sub);font-size:13px;margin-top:2px}
+.phr{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}.phr:last-child{border:0}
+.phr b{font:600 16px var(--serif)}.phr span{color:var(--sub);text-align:right}
+.ex{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.ex:last-child{border:0}
+.ex .e{font:17px/1.55 var(--serif)}.ex .c{color:var(--sub);font-size:14px;margin-top:2px}.ex .s{font-size:12px;color:var(--sub);opacity:.8;margin-top:2px}
+mark{background:none;color:var(--ac);font-weight:700;border-bottom:2px solid var(--acs)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tg{padding:3px 11px;border-radius:99px;background:var(--chip);font:14px var(--serif)}
+.rel{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;align-items:baseline}.rel i{font:italic 13px var(--serif);color:var(--ac)}.rel span{color:var(--sub);font-size:14px}
+.mem{background:var(--acs);border-radius:12px;padding:10px 14px;font-size:14px}
+.nd{display:grid;place-items:center;height:100%;color:var(--sub)}
+/* pages */
+.page{display:none;grid-column:2/4;overflow:auto}
+body[data-tab=cards] #lp,body[data-tab=cards] #dp,body[data-tab=prog] #lp,body[data-tab=prog] #dp{display:none}
+body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
+.inner{max-width:640px;margin:0 auto;padding:28px 20px 90px}
+.inner h2{font:700 26px var(--serif);margin:0 0 4px}.inner p.s{color:var(--sub);margin:0 0 18px}
+.fc{background:var(--sf);border-radius:24px;box-shadow:var(--sh);min-height:380px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.fc .hw{font-size:46px;margin:0}.fc .back{text-align:left;width:100%;margin-top:18px}
+.fc .hint{color:var(--sub);font-size:13px;margin-top:20px}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.act button{padding:14px;border-radius:16px;font-weight:600;font-size:16px}
+.no{background:var(--chip);color:var(--sub)}.yes{background:var(--jade);color:#fff}
+.cnt{display:flex;justify-content:space-between;color:var(--sub);font-size:13px;margin-bottom:10px}
+.pg{height:6px;border-radius:9px;background:var(--chip);overflow:hidden;margin:6px 0 2px}.pg i{display:block;height:100%;background:var(--jade);border-radius:9px;transition:width .4s}
+.stat{padding:16px 18px;margin-bottom:12px}.stat .t{display:flex;justify-content:space-between}.stat b{font:700 18px var(--serif)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btns button{padding:9px 16px;border-radius:12px;background:var(--sf);box-shadow:var(--sh)}
+@media(max-width:899px){
+ body{overflow:hidden}#app{grid-template-columns:1fr;grid-template-rows:1fr 62px}
+ nav{grid-row:2;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--line);padding:4px 0 env(safe-area-inset-bottom);gap:0}
+ nav .logo{display:none}nav button{flex:1;width:auto;border-radius:0;background:none!important}
+ #lp{grid-row:1;border-right:0}.page{grid-column:1;grid-row:1}
+ #dp{position:fixed;inset:0;z-index:20;transform:translateX(100%);transition:transform .25s ease;overflow:auto}
+ #dp.open{transform:none}body[data-tab=lib] #dp{display:block}
+ .dwrap{padding:14px 16px 60px}.hw{font-size:38px}.fc .hw{font-size:38px}
+}
+@media(min-width:900px){.back-btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body data-tab="lib">
+<div id="app">
+<nav>
+ <div class="logo">六</div>
+ <button data-tab="lib" class="on"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6"/></svg>词库</button>
+ <button data-tab="cards"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/></svg>闪卡</button>
+ <button data-tab="prog"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>进度</button>
+</nav>
+<section class="pane" id="lp">
+ <div class="top"><h1>背词 <small id="cnt"></small></h1>
+  <input class="search" id="q" type="search" placeholder="搜索单词、释义或短语" autocomplete="off">
+  <div class="chips" id="chips"></div>
+  <div class="chips" id="chips2"></div></div>
+ <div id="list"></div>
+</section>
+<section class="pane" id="dp"></section>
+<section class="pane page" id="cp"><div class="inner" id="cpi"></div></section>
+<section class="pane page" id="gp"><div class="inner" id="gpi"></div></section>
+</div>
+<script src="data.js"></script>
+<script>
+const W=window.WORDS,$=s=>document.querySelector(s);
+const st=Object.assign({known:{},star:{}},JSON.parse(localStorage.cet6||'{}'));
+const save=()=>localStorage.cet6=JSON.stringify(st);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const I={spk:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+ star:'<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+ ok:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+ back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+ prev:'<svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'};
+const SC={h6:'六级高频400',h4:'四级高频400',six:'六级★',c4:'四级',all:'全部'},SCN={all:W.length,h6:0,h4:0,six:0,c4:0};
+W.forEach(e=>{for(const k in SCN)if(k!='all'&&e[k])SCN[k]++});
+let scope='h6',status='all',sort='f',list=[],cur=-1,shown=0;const PS=60;
+function chips(){
+ $('#chips').innerHTML=Object.keys(SC).map(k=>`<button class="chip ${k==scope?'on':''}" data-sc="${k}">${SC[k]}</button>`).join('');
+ $('#chips2').innerHTML=[['all','全部'],['new','未掌握'],['known','已掌握'],['star','收藏']].map(([k,t])=>`<button class="chip ${k==status?'on':''}" data-stt="${k}">${t}</button>`).join('')+
+  [['f','词频'],['a','字母'],['r','🔀 随机']].map(([k,t])=>`<button class="chip ${k==sort?'on':''}" data-srt="${k}">${t}</button>`).join('');}
+function match(e,q){return !q||e.w.toLowerCase().includes(q)||e.t.some(t=>t[1].includes(q))||e.p.some(p=>p[0].toLowerCase().includes(q)||p[1].includes(q))}
+function filt(){const q=$('#q').value.trim().toLowerCase();
+ let r=W.filter(e=>(scope=='all'||e[scope])&&match(e,q)&&(status=='all'||(status=='known'?st.known[e.w]:status=='star'?st.star[e.w]:!st.known[e.w])));
+ if(sort=='f')r.sort((a,b)=>(b.f||0)-(a.f||0));if(sort=='r')r.sort(()=>Math.random()-.5);return r}
+function apply(){list=filt();chips();shown=0;$('#list').innerHTML='';$('#list').scrollTop=0;more();
+ $('#cnt').textContent=list.length+' 词';if(!list.length)$('#list').innerHTML='<div class="empty">没有符合条件的单词。换个筛选，或清空搜索词。</div>';
+ if(innerWidth>=900&&list.length){open(0)}else if(!list.length)$('#dp').innerHTML='<div class="nd">没有可显示的单词</div>'}
+function rowH(e,i){return `<button class="row ${i==cur?'sel':''}" data-i="${i}"><span class="dot ${st.known[e.w]?'k':''}"></span><span class="mid"><span class="w">${esc(e.w)}</span><div class="m">${esc(e.t[0][0]?e.t[0][0]+'. ':'')}${esc(e.t[0][1])}</div></span>${st.star[e.w]?'<span class="st">★</span>':''}</button>`}
+function more(){const l=$('#list');if(shown>=list.length)return;l.insertAdjacentHTML('beforeend',list.slice(shown,shown+PS).map((e,j)=>rowH(e,shown+j)).join(''));shown+=PS}
+$('#list').addEventListener('scroll',e=>{const l=e.target;if(l.scrollTop+l.clientHeight>l.scrollHeight-400)more()});
+function hl(txt,w){const s=esc(txt);const stem=w.replace(/(ing|ed|es|s|e|y)$/,'');if(stem.length<3)return s;
+ try{return s.replace(new RegExp('\\b('+stem.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*)','ig'),'<mark>$1</mark>')}catch(_){return s}}
+function btn(e,t,lab){return `<button class="pb" data-sp="${esc(e.w)}" data-t="${t}">${I.spk}<b>${lab}</b>${esc(t==1?e.uk:(e.us||e.uk))}</button>`}
+function body(e){let h=`<h1 class="hw">${esc(e.w)}</h1><div class="badges">${e.six?'<span class="bd six">六级★</span>':''}${e.c4?'<span class="bd">四级</span>':''}${e.h6||e.h4?'<span class="bd">高频</span>':''}${e.c?`<span class="bd">${e.c}</span>`:''}${e.n?'<span class="bd">学术词汇</span>':''}${e.g?`<span class="bd">${esc(e.g)}</span>`:''}</div>`;
+ h+=`<div class="ph">${e.uk?btn(e,1,'英'):''}${e.us?btn(e,2,'美'):(!e.uk?'':'')}</div>`;
+ h+=`<div class="sec"><h3>释义</h3><div class="card">${e.t.map(t=>`<div class="mean">${t[0]?`<span class="pos">${esc(t[0])}.</span>`:''}<span class="cn">${esc(t[1])}</span>${t[2]?`<div class="en">${esc(t[2])}</div>`:''}</div>`).join('')}</div></div>`;
+ if(e.p.length)h+=`<div class="sec"><h3>固定词组与搭配</h3><div class="card">${e.p.map(p=>`<div class="phr"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div></div>`;
+ if(e.s.length)h+=`<div class="sec"><h3>例句（点击朗读）</h3><div class="card">${e.s.map(s=>`<div class="ex" data-say="${esc(s[0])}"><div class="e">${hl(s[0],e.w)}</div><div class="c">${esc(s[1])}</div></div>`).join('')}</div></div>`;
+ if(e.x.length)h+=`<div class="sec"><h3>真题例句</h3><div class="card">${e.x.map(s=>`<div class="ex" data-say="${esc(s[0])}"><div class="e">${hl(s[0],e.w)}</div>${s[1]?`<div class="c">${esc(s[1])}</div>`:''}<div class="s">${esc(s[2])}</div></div>`).join('')}</div></div>`;
+ if(e.y.length)h+=`<div class="sec"><h3>近义词</h3><div class="tags">${e.y.map(y=>`<span class="tg">${esc(y)}</span>`).join('')}</div></div>`;
+ if(e.r.length)h+=`<div class="sec"><h3>同根词</h3><div class="card"><div class="rel">${e.r.map(r=>`<b style="font-family:var(--serif)">${esc(r[0])}</b><i>${esc(r[1])}</i><span>${esc(r[2])}</span>`).join('')}</div></div></div>`;
+ if(e.m)h+=`<div class="sec"><h3>记忆方法</h3><div class="mem">${esc(e.m)}</div></div>`;
+ return h}
+function bar(e){return `<div class="bar"><button class="ib back-btn" data-act="close" aria-label="返回">${I.back}</button><span class="sp"></span>
+ <button class="ib" data-act="prev" aria-label="上一个">${I.prev}</button><button class="ib" data-act="next" aria-label="下一个">${I.next}</button>
+ <button class="ib ${st.star[e.w]?'on':''}" data-act="star" aria-label="收藏">${I.star}</button>
+ <button class="ib ok ${st.known[e.w]?'on':''}" data-act="known" aria-label="已掌握">${I.ok}</button></div>`}
+function open(i,push){if(i<0||i>=list.length)return;cur=i;const e=list[i];
+ $('#dp').innerHTML=`<div class="dwrap">${bar(e)}${body(e)}</div>`;$('#dp').scrollTop=0;
+ document.querySelectorAll('.row.sel').forEach(r=>r.classList.remove('sel'));const r=document.querySelector(`.row[data-i="${i}"]`);if(r){r.classList.add('sel');if(innerWidth>=900)r.scrollIntoView({block:'nearest'})}
+ if(innerWidth<900){$('#dp').classList.add('open');if(push!==false)history.pushState({d:1},'')}}
+function close(){$('#dp').classList.remove('open')}
+addEventListener('popstate',close);
+function speak(w,t){const a=new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(w)}&type=${t}`);a.onerror=()=>tts(w,t);a.play().catch(()=>tts(w,t))}
+function tts(w,t){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(w);u.lang=t==1?'en-GB':'en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function toggle(k,w){st[k][w]?delete st[k][w]:st[k][w]=1;save()}
+/* 闪卡 */
+let q=[],qi=0,flip=false,mastered=0;
+function startCards(){q=W.filter(e=>(scope=='all'||e[scope])&&!st.known[e.w]);if(sort=='f')q.sort((a,b)=>(b.f||0)-(a.f||0));else q.sort(()=>Math.random()-.5);q=q.slice(0,50);qi=0;flip=false;mastered=0;card()}
+function card(){const el=$('#cpi');
+ if(qi>=q.length){el.innerHTML=`<h2>${q.length?'这一组完成了':'没有可学的词'}</h2><p class="s">${q.length?`本组 ${q.length} 词，已掌握 ${mastered} 个。`:'当前范围的词都已掌握。到“词库”切换范围，或清除进度。'}</p><div class="btns"><button data-act="again">再来一组</button></div>`;return}
+ const e=q[qi];
+ el.innerHTML=`<h2>闪卡</h2><p class="s">范围：${SC[scope]}。点卡片翻面，认识的词会记为已掌握。</p><div class="cnt"><span>${qi+1} / ${q.length}</span><span>范围可在词库页修改</span></div><div class="pg"><i style="width:${qi/q.length*100}%"></i></div><div style="height:12px"></div>
+ <div class="fc" id="fc"><h1 class="hw">${esc(e.w)}</h1><div class="ph" style="justify-content:center;margin-top:12px">${e.uk?btn(e,1,'英'):''}${e.us?btn(e,2,'美'):''}</div>
+ ${flip?`<div class="back"><div class="card" style="box-shadow:none;background:var(--bg)">${e.t.slice(0,3).map(t=>`<div class="mean">${t[0]?`<span class="pos">${esc(t[0])}.</span>`:''}<span class="cn">${esc(t[1])}</span></div>`).join('')}</div>${e.p[0]?`<div class="phr"><b>${esc(e.p[0][0])}</b><span>${esc(e.p[0][1])}</span></div>`:''}${(e.s[0]||e.x[0])?`<div class="ex" style="border:0" data-say="${esc((e.s[0]||e.x[0])[0])}"><div class="e">${hl((e.s[0]||e.x[0])[0],e.w)}</div><div class="c">${esc((e.s[0]||e.x[0])[1])}</div></div>`:''}</div>`:'<div class="hint">点击翻面看释义</div>'}</div>
+ <div class="act"><button class="no" data-act="no">不认识</button><button class="yes" data-act="yes">认识</button></div>`;
+ $('#fc').onclick=ev=>{if(ev.target.closest('.pb,.ex'))return;flip=!flip;card()}}
+/* 进度 */
+function prog(){const row=(k)=>{const t=SCN[k],n=W.filter(e=>(k=='all'||e[k])&&st.known[e.w]).length;return `<div class="card stat"><div class="t"><span>${SC[k]}</span><b>${n} / ${t}</b></div><div class="pg"><i style="width:${n/t*100}%"></i></div></div>`};
+ $('#gpi').innerHTML=`<h2>学习进度</h2><p class="s">记录只保存在这台设备的浏览器里。换设备前请先导出。</p>${['h6','h4','six','c4','all'].map(row).join('')}<div class="card stat"><div class="t"><span>收藏</span><b>${Object.keys(st.star).length}</b></div></div>
+ <div class="btns"><button data-act="exp">导出进度</button><button data-act="imp">导入进度</button><button data-act="rst">清空进度</button></div>`}
+/* 事件 */
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,.ex');if(!t)return;const d=t.dataset;
+ if(d.tab){document.body.dataset.tab=d.tab;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b==t));if(d.tab=='cards')startCards();if(d.tab=='prog')prog();if(d.tab=='lib')close();return}
+ if(d.sc){scope=d.sc;apply();return}if(d.srt){sort=d.srt;apply();return}if(d.stt){status=d.stt;apply();return}
+ if(d.i!=null){open(+d.i);return}
+ if(d.sp){speak(d.sp,d.t);return}
+ if(d.say){tts(d.say,2);return}
+ const a=d.act;if(!a)return;
+ if(a=='close'){history.back()}
+ if(a=='prev')open(cur-1,false);if(a=='next')open(cur+1,false);
+ if(a=='star'||a=='known'){toggle(a=='star'?'star':'known',list[cur].w);const e=list[cur];$('.bar').outerHTML=bar(e);const r=document.querySelector(`.row[data-i="${cur}"]`);if(r)r.outerHTML=rowH(e,cur)}
+ if(a=='yes'){const e=q[qi];st.known[e.w]=1;save();mastered++;qi++;flip=false;card()}
+ if(a=='no'){qi++;flip=false;card()}if(a=='again')startCards();
+ if(a=='exp'){const b=new Blob([JSON.stringify(st)],{type:'application/json'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='cet6-progress.json';l.click()}
+ if(a=='imp'){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const o=JSON.parse(await i.files[0].text());Object.assign(st.known,o.known);Object.assign(st.star,o.star);save();prog();apply()}catch(_){alert('文件格式不对，请选择导出的 cet6-progress.json')}};i.click()}
+ if(a=='rst'&&confirm('确定清空所有已掌握和收藏记录吗？此操作无法撤销。')){st.known={};st.star={};save();prog();apply()}});
+$('#q').oninput=apply;
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;const tab=document.body.dataset.tab;
+ if(tab=='lib'){if(e.key=='ArrowDown'||e.key=='j'){open(cur+1,false);e.preventDefault()}if(e.key=='ArrowUp'||e.key=='k'){open(cur-1,false);e.preventDefault()}}
+ if(tab=='cards'){if(e.key==' '){flip=!flip;card();e.preventDefault()}if(e.key=='ArrowRight')document.querySelector('[data-act=yes]')?.click();if(e.key=='ArrowLeft')document.querySelector('[data-act=no]')?.click()}});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+apply();
+</script></body></html>
