@@ -91,14 +91,13 @@ body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
 .no{background:var(--chip);color:var(--sub)}.yes{background:var(--jade);color:#fff}
 .cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--sub)}
 .cfoot button{padding:6px 10px;border-radius:8px;color:var(--sub)}.cfoot button:hover{background:var(--chip)}
-/* 列表形刷词 */
+/* 列表形刷词（左滑标已会并移出） */
 .lcard{background:var(--sf);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
-.lrow{display:flex;align-items:flex-start;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line);transition:background .15s}
-.lrow:last-child{border:0}
-.lrow.ok{background:var(--jades)}
-.lrow.ok .lw{opacity:.72}
-.lrow.bad{background:var(--roses)}
-.lnum{font:600 12px var(--sans);color:var(--sub);min-width:22px;padding-top:5px;text-align:right;flex:none;opacity:.75}
+.lwrap{position:relative;overflow:hidden;border-bottom:1px solid var(--line);transition:height .22s ease,opacity .2s ease,border-width .2s ease}
+.lwrap:last-child{border-bottom:0}
+.lbg{position:absolute;inset:0;background:var(--jade);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:20px;font-weight:600;font-size:14px;gap:6px;opacity:0;pointer-events:none;user-select:none}
+.lrow{position:relative;z-index:1;background:var(--sf);display:flex;align-items:flex-start;gap:10px;padding:13px 14px;touch-action:pan-y;will-change:transform}
+.lnum{font:600 12px var(--sans);color:var(--sub);min-width:22px;padding-top:5px;text-align:right;flex:none;opacity:.7}
 .lmain{flex:1;min-width:0;cursor:pointer}
 .ltop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .lw{font:700 19px/1.25 var(--serif);color:var(--ink)}
@@ -110,13 +109,17 @@ body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
 .lmean .mp{font:italic 600 13px var(--serif);color:var(--ac);margin-right:5px}
 .lmean div+div{margin-top:2px}
 .lmask{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:8px;background:var(--chip);color:var(--sub);font-size:13px;user-select:none}
-.lacts{display:flex;gap:6px;flex:none;padding-top:2px}
-.lbtn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--chip);color:var(--sub);transition:transform .1s,background .15s}
-.lbtn:active{transform:scale(.93)}
-.lbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.lbtn.bad.on{background:var(--rose);color:#fff}
-.lbtn.ok.on{background:var(--jade);color:#fff}
-.lbanner{background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:16px 18px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.lbtn{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--jades);color:var(--jade);flex:none;margin-top:1px;transition:transform .1s,background .15s}
+.lbtn:active{transform:scale(.92);background:var(--jade);color:#fff}
+.lbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.lbanner{background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:15px 18px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+/* 底部撤销提示条 */
+#toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1b2338;color:#fff;padding:10px 14px 10px 18px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.24);display:flex;align-items:center;gap:14px;font-size:14px;transition:transform .2s ease,opacity .2s ease;max-width:calc(100vw - 28px)}
+#toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#toast b{font-family:var(--serif);font-weight:700}
+#toast button{padding:4px 11px;border-radius:8px;background:rgba(255,255,255,.16);color:#8ec5ff;font-weight:600;flex:none}
+@media(prefers-color-scheme:dark){#toast{background:#2a3350}}
+@media(max-width:899px){#toast{bottom:76px}}
 /* 详情弹窗（列表/闪卡直接看完整释义与例句，关闭保留滚动位置） */
 #dm{position:fixed;inset:0;z-index:40;background:rgba(14,18,32,.48);display:none;align-items:flex-end;justify-content:center}
 #dm.open{display:flex}
@@ -165,6 +168,7 @@ body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
 <section class="pane page" id="gp"><div class="inner" id="gpi"></div></section>
 </div>
 <div id="dm" role="dialog" aria-modal="true"><div class="dmbox"><div class="dmtop" id="dmt"></div><div class="dmbody" id="dmb"></div></div></div>
+<div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button data-act="undo">撤销</button></div>
 <script src="data.js"></script>
 <script>
 const W=window.WORDS,$=s=>document.querySelector(s),WM=Object.fromEntries(W.map(e=>[e.w,e]));
@@ -232,8 +236,8 @@ function openModal(w){const e=WM[w];if(!e)return;modalW=w;
  $('#dmb').innerHTML=body(e);$('#dm').classList.add('open');$('.dmbox').scrollTop=0}
 function closeModal(){$('#dm').classList.remove('open');modalW=''}
 $('#dm').addEventListener('click',ev=>{if(ev.target===$('#dm'))closeModal()});
-/* 刷词（持久化进度 + 列表/闪卡双模式共享同一批次） */
-let flip=false,rev={},listScroll=0;
+/* 刷词（持久化进度 + 列表左滑消词 / 闪卡双模式共享同一批次） */
+let flip=false,rev={},listScroll=0,undoStack=[],toastTimer=0,swiping=false;
 function makeSess(words){st.sess[scope]={words,qi:0,res:{},sort};save();rev={};flip=false;return st.sess[scope]}
 function getSess(forceNew){
  let s=st.sess[scope];
@@ -249,35 +253,77 @@ function getSess(forceNew){
 function sessStats(s){
  let ok=0,bad=0;
  for(const w of s.words){if(s.res[w]===1)ok++;else if(s.res[w]===0)bad++}
- return {tot:s.words.length,ok,bad,done:ok+bad};
+ return {tot:s.words.length,ok,bad,rem:s.words.length-ok,done:ok+bad};
 }
 function nextUndoneIdx(s,from){
  for(let i=from;i<s.words.length;i++)if(s.res[s.words[i]]===undefined)return i;
  for(let i=0;i<Math.min(from,s.words.length);i++)if(s.res[s.words[i]]===undefined)return i;
  return s.words.length;
 }
+function showToast(w){
+ $('#tmsg').innerHTML=`已标为已会 <b>${esc(w)}</b>`;
+ $('#toast').classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),4000);
+}
+function dismissWord(w,wrap){
+ const s=getSess(false);
+ if(s.res[w]===1)return;
+ const prevRes=s.res[w],prevKnown=!!st.known[w];
+ s.res[w]=1;st.known[w]=1;save();
+ undoStack.push({scope,w,prevRes,prevKnown});
+ if(undoStack.length>20)undoStack.shift();
+ showToast(w);
+ if(wrap){
+  const row=wrap.querySelector('.lrow'),bg=wrap.querySelector('.lbg');
+  if(bg){bg.style.opacity='1';bg.textContent='✓ 已标为已会'}
+  if(row){row.style.transition='transform .18s ease-out';row.style.transform='translate3d(-105%,0,0)'}
+  wrap.style.height=wrap.offsetHeight+'px';
+  wrap.offsetHeight;
+  wrap.style.height='0px';wrap.style.opacity='0';wrap.style.borderBottomWidth='0';
+  updateStudyMeta(s);
+  setTimeout(()=>{wrap.remove();if(!$('.lwrap'))renderStudy(false)},220);
+ }else{
+  renderStudy(true);
+ }
+}
+function undoDismiss(){
+ const item=undoStack.pop();
+ if(!item)return;
+ const s=st.sess[item.scope];
+ if(s){
+  if(item.prevRes===undefined)delete s.res[item.w];else s.res[item.w]=item.prevRes;
+ }
+ if(item.prevKnown)st.known[item.w]=1;else delete st.known[item.w];
+ save();
+ clearTimeout(toastTimer);
+ $('#toast').classList.remove('show');
+ if(document.body.dataset.tab=='cards'&&item.scope===scope)renderStudy(true);
+}
 function studyHeader(s,stInfo){
- const mode=st.ui.mode,rem=W.filter(e=>(scope=='all'||e[scope])&&!st.known[e.w]).length;
- const okP=stInfo.tot?stInfo.ok/stInfo.tot*100:0,badP=stInfo.tot?stInfo.bad/stInfo.tot*100:0;
+ const mode=st.ui.mode,bankRem=W.filter(e=>(scope=='all'||e[scope])&&!st.known[e.w]).length;
+ const okP=stInfo.tot?stInfo.ok/stInfo.tot*100:0,badP=mode=='card'&&stInfo.tot?stInfo.bad/stInfo.tot*100:0;
+ const metaText=mode=='list'
+  ? `本组已会 <b>${stInfo.ok} / ${stInfo.tot}</b> · 剩余不会 ${stInfo.rem}`
+  : `本组进度 <b>${stInfo.done} / ${stInfo.tot}</b> · 认识 ${stInfo.ok} · 不认识 ${stInfo.bad}`;
  return `<div class="shead"><h2>刷词</h2>
   <div class="seg"><button class="${mode=='list'?'on':''}" data-mode="list">列表</button><button class="${mode=='card'?'on':''}" data-mode="card">闪卡</button></div></div>
   <div class="chips" style="padding:0;margin-bottom:8px">${Object.keys(SC).map(k=>`<button class="chip ${k==scope?'on':''}" data-ssc="${k}">${SC[k]}</button>`).join('')}</div>
-  <div class="cnt" id="smeta"><span>本组进度 <b>${stInfo.done} / ${stInfo.tot}</b> · 认识 ${stInfo.ok} · 不认识 ${stInfo.bad}</span><span>词库剩余未掌握 ${rem}</span></div>
-  <div class="pg" id="spg"><i style="width:${okP}%"></i><i class="bad" style="width:${badP}%"></i></div>
+  <div class="cnt" id="smeta"><span>${metaText}</span><span>词库剩余 ${bankRem}</span></div>
+  <div class="pg" id="spg"><i style="width:${okP}%"></i>${badP?`<i class="bad" style="width:${badP}%"></i>`:''}</div>
   <div class="sbar">
-   ${mode=='list'?`<button class="tbtn ${st.ui.hide?'on':''}" data-act="thide">${st.ui.hide?'遮挡释义中':'全部显示中'}</button>
-   <button class="tbtn ${st.ui.todo?'on':''}" data-act="ttodo">${st.ui.todo?'只看未刷':'全部本组词'}</button>`:''}
+   ${mode=='list'?`<button class="tbtn ${st.ui.hide?'on':''}" data-act="thide">${st.ui.hide?'遮挡释义中':'全部显示中'}</button>`:''}
    ${[['f','词频'],['a','字母'],['r','随机']].map(([k,t])=>`<button class="tbtn ${k==sort?'on':''}" data-ssrt="${k}">${t}</button>`).join('')}
    <span class="sp"></span>
-   ${stInfo.bad?`<button class="tbtn warn" data-act="retry">重刷不认识 (${stInfo.bad})</button>`:''}
+   ${mode=='card'&&stInfo.bad?`<button class="tbtn warn" data-act="retry">重刷不认识 (${stInfo.bad})</button>`:''}
    <button class="tbtn" data-act="newbatch">换一批</button>
   </div>`;
 }
-function listRowHtml(w,idx,s){
- const e=WM[w],r=s.res[w],show=!st.ui.hide||rev[w]||r===0;
+function listRowHtml(w,idx){
+ const e=WM[w],show=!st.ui.hide||rev[w];
  const ph=e.uk||e.us;
  const means=e.t.map(t=>`<div>${t[0]?`<span class="mp">${esc(t[0])}.</span>`:''}${esc(t[1])}</div>`).join('');
- return `<div class="lrow ${r===1?'ok':r===0?'bad':''}" data-lw="${esc(w)}">
+ return `<div class="lwrap" data-lw="${esc(w)}"><div class="lbg">← 左滑标为已会</div><div class="lrow">
   <span class="lnum">${idx+1}</span>
   <div class="lmain" data-act="rev" data-w="${esc(w)}">
    <div class="ltop"><span class="lw">${esc(e.w)}</span>${ph?`<span class="lph">/${esc(ph)}/</span>`:''}
@@ -285,21 +331,14 @@ function listRowHtml(w,idx,s){
     <button class="linfo" data-act="detail" data-w="${esc(w)}">详情</button></div>
    ${show?`<div class="lmean">${means}</div>`:`<div class="lmask">轻点查看释义</div>`}
   </div>
-  <div class="lacts">
-   <button class="lbtn bad ${r===0?'on':''}" data-act="lno" data-w="${esc(w)}" aria-label="不认识">${I.no}</button>
-   <button class="lbtn ok ${r===1?'on':''}" data-act="lyes" data-w="${esc(w)}" aria-label="认识">${I.ok}</button>
-  </div></div>`;
+  <button class="lbtn ok" data-act="lyes" data-w="${esc(w)}" aria-label="标为已会">${I.ok}</button>
+ </div></div>`;
 }
 function updateStudyMeta(s){
- const stInfo=sessStats(s),rem=W.filter(e=>(scope=='all'||e[scope])&&!st.known[e.w]).length;
+ const stInfo=sessStats(s),bankRem=W.filter(e=>(scope=='all'||e[scope])&&!st.known[e.w]).length;
  const m=$('#smeta'),p=$('#spg');
- if(m)m.innerHTML=`<span>本组进度 <b>${stInfo.done} / ${stInfo.tot}</b> · 认识 ${stInfo.ok} · 不认识 ${stInfo.bad}</span><span>词库剩余未掌握 ${rem}</span>`;
- if(p){const okP=stInfo.tot?stInfo.ok/stInfo.tot*100:0,badP=stInfo.tot?stInfo.bad/stInfo.tot*100:0;
-  p.innerHTML=`<i style="width:${okP}%"></i><i class="bad" style="width:${badP}%"></i>`}
- const rb=$('[data-act="retry"]');
- if(stInfo.bad){if(rb)rb.textContent=`重刷不认识 (${stInfo.bad})`;else renderStudy(true)}
- else if(rb)rb.remove();
- if(stInfo.done===stInfo.tot&&stInfo.tot>0&&!$('#lfin'))renderStudy(true);
+ if(m)m.innerHTML=`<span>本组已会 <b>${stInfo.ok} / ${stInfo.tot}</b> · 剩余不会 ${stInfo.rem}</span><span>词库剩余 ${bankRem}</span>`;
+ if(p){const okP=stInfo.tot?stInfo.ok/stInfo.tot*100:0;p.innerHTML=`<i style="width:${okP}%"></i>`}
 }
 function renderStudy(keepScroll){
  const s=getSess(false),stInfo=sessStats(s),el=$('#cpi'),prevTop=keepScroll?$('#cp').scrollTop:listScroll;
@@ -309,12 +348,13 @@ function renderStudy(keepScroll){
  }
  if(st.ui.mode=='list'){
   const rows=[];
-  s.words.forEach((w,i)=>{if(!st.ui.todo||s.res[w]===undefined)rows.push(listRowHtml(w,i,s))});
-  const doneBanner=stInfo.done===stInfo.tot?`<div class="lbanner" id="lfin"><div><b>本组 ${stInfo.tot} 词已刷完！</b><div style="font-size:13px;color:var(--sub)">认识 ${stInfo.ok} 个 · 不认识 ${stInfo.bad} 个</div></div><div class="btns" style="margin:0">${stInfo.bad?`<button data-act="retry">重刷不认识 (${stInfo.bad})</button>`:''}<button class="pri" data-act="nextbatch">下一组 ${BATCH} 词</button></div></div>`:'';
-  el.innerHTML=studyHeader(s,stInfo)+
-   (rows.length?`<div class="lcard">${rows.join('')}</div>`:`<div class="card" style="padding:28px 20px;text-align:center;color:var(--sub)">未刷词已清空</div>`)+
-   doneBanner+
-   (!doneBanner?`<div class="lbanner"><span style="font-size:13px;color:var(--sub)">进度已自动保存，随时离开下次接着刷</span><div class="btns" style="margin:0">${stInfo.bad?`<button data-act="retry">重刷不认识 (${stInfo.bad})</button>`:''}<button class="pri" data-act="nextbatch">下一组</button></div></div>`:'');
+  s.words.forEach((w,i)=>{if(s.res[w]!==1)rows.push(listRowHtml(w,i))});
+  if(!rows.length){
+   el.innerHTML=studyHeader(s,stInfo)+`<div class="card" style="padding:32px 22px;text-align:center"><h3 style="margin:0 0 8px;font-size:22px">本组 ${stInfo.tot} 词已全部清空！</h3><p class="s">这批词都已标为已会，继续下一组吧。</p><div class="btns" style="justify-content:center"><button class="pri" data-act="nextbatch">下一组 ${BATCH} 词</button></div></div>`;
+   return;
+  }
+  el.innerHTML=studyHeader(s,stInfo)+`<div class="lcard">${rows.join('')}</div>`+
+   `<div class="lbanner"><span style="font-size:13px;color:var(--sub)">← 左滑词块标为已会并移出，剩下的就是不会的（进度自动保存）</span><div class="btns" style="margin:0"><button class="pri" data-act="nextbatch">下一组</button></div></div>`;
   if(prevTop)$('#cp').scrollTop=prevTop;
   return;
  }
@@ -336,6 +376,54 @@ function renderStudy(keepScroll){
  $('#fc').onclick=ev=>{if(ev.target.closest('.pb,.ex'))return;flip=!flip;renderStudy(false)};
 }
 $('#cp').addEventListener('scroll',()=>{if(st.ui.mode=='list')listScroll=$('#cp').scrollTop});
+/* 列表左滑手势（防垂直滚动误触 + 防系统右边缘返回冲突） */
+(()=>{
+ let sw=null;
+ const cp=$('#cp');
+ cp.addEventListener('touchstart',ev=>{
+  if(st.ui.mode!='list'||ev.touches.length!==1)return;
+  const row=ev.target.closest('.lrow');
+  if(!row||ev.target.closest('.lspk,.linfo,.lbtn'))return;
+  const t=ev.touches[0];
+  if(t.clientX>innerWidth-18)return;
+  const wrap=row.closest('.lwrap');
+  sw={wrap,row,bg:wrap.querySelector('.lbg'),w:wrap.dataset.lw,sx:t.clientX,sy:t.clientY,dx:0,st:Date.now(),lock:0};
+ },{passive:true});
+ cp.addEventListener('touchmove',ev=>{
+  if(!sw||ev.touches.length!==1)return;
+  const t=ev.touches[0],dx=t.clientX-sw.sx,dy=t.clientY-sw.sy;
+  if(sw.lock===0){
+   if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){sw.lock=-1;return}
+   if(dx<-10&&Math.abs(dx)>Math.abs(dy)*1.2){sw.lock=1;sw.row.style.transition='none';swiping=true}
+  }
+  if(sw.lock===1){
+   ev.preventDefault();
+   const x=Math.min(0,dx),th=Math.min(96,Math.max(72,sw.wrap.clientWidth*0.28));
+   sw.dx=x;
+   sw.row.style.transform=`translate3d(${x}px,0,0)`;
+   sw.bg.style.opacity=String(Math.min(1,Math.abs(x)/th));
+   sw.bg.textContent=Math.abs(x)>=th?'✓ 松手标为已会':'← 左滑标为已会';
+  }
+ },{passive:false});
+ const finish=()=>{
+  if(!sw)return;
+  const cur=sw;sw=null;
+  if(cur.lock===1){
+   const th=Math.min(96,Math.max(72,cur.wrap.clientWidth*0.28));
+   const dt=Math.max(1,Date.now()-cur.st),vel=Math.abs(cur.dx)/dt;
+   if(Math.abs(cur.dx)>=th||(cur.dx<-48&&vel>0.48)){
+    dismissWord(cur.w,cur.wrap);
+   }else{
+    cur.row.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';
+    cur.row.style.transform='';
+    cur.bg.style.opacity='0';
+   }
+   setTimeout(()=>{swiping=false},80);
+  }
+ };
+ cp.addEventListener('touchend',finish,{passive:true});
+ cp.addEventListener('touchcancel',finish,{passive:true});
+})();
 /* 进度 */
 function prog(){const row=(k)=>{const t=SCN[k],n=W.filter(e=>(k=='all'||e[k])&&st.known[e.w]).length;return `<div class="card stat"><div class="t"><span>${SC[k]}</span><b>${n} / ${t}</b></div><div class="pg"><i style="width:${t?n/t*100:0}%"></i></div></div>`};
  $('#gpi').innerHTML=`<h2>学习进度</h2><p class="s">记录（含刷词断点）保存在本设备浏览器中，换设备前请先导出。</p>${['h6','h4','six','c4','all'].map(row).join('')}<div class="card stat"><div class="t"><span>收藏</span><b>${Object.keys(st.star).length}</b></div></div>
@@ -362,18 +450,9 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,.ex,[da
  if(a=='prev'){open(cur-1,false);return}if(a=='next'){open(cur+1,false);return}
  if(a=='star'||a=='known'){toggle(a=='star'?'star':'known',list[cur].w);const e=list[cur];$('.bar').outerHTML=bar(e);const r=document.querySelector(`.row[data-i="${cur}"]`);if(r)r.outerHTML=rowH(e,cur);return}
  if(a=='thide'){st.ui.hide=st.ui.hide?0:1;save();rev={};renderStudy(true);return}
- if(a=='ttodo'){st.ui.todo=st.ui.todo?0:1;save();renderStudy(false);return}
- if(a=='rev'){if(ev.target.closest('button'))return;const w=d.w;if(!st.ui.hide)return;rev[w]=!rev[w];const s=getSess(false),idx=s.words.indexOf(w),row=t.closest('.lrow');if(row&&idx>=0)row.outerHTML=listRowHtml(w,idx,s);return}
- if(a=='lyes'||a=='lno'){
-  const w=d.w,s=getSess(false),val=a=='lyes'?1:0;
-  if(s.res[w]===val){delete s.res[w];if(val===1)delete st.known[w]}
-  else{s.res[w]=val;if(val===1)st.known[w]=1;else{delete st.known[w];rev[w]=1}}
-  save();
-  const idx=s.words.indexOf(w),row=t.closest('.lrow');
-  if(st.ui.todo&&s.res[w]!==undefined){if(row)row.remove();if(!$('.lrow'))renderStudy(false);else updateStudyMeta(s)}
-  else{if(row&&idx>=0)row.outerHTML=listRowHtml(w,idx,s);updateStudyMeta(s)}
-  return;
- }
+ if(a=='undo'){undoDismiss();return}
+ if(a=='rev'){if(swiping||ev.target.closest('button'))return;const w=d.w;if(!st.ui.hide)return;rev[w]=!rev[w];const s=getSess(false),idx=s.words.indexOf(w),wrap=t.closest('.lwrap');if(wrap&&idx>=0)wrap.outerHTML=listRowHtml(w,idx);return}
+ if(a=='lyes'){dismissWord(d.w,t.closest('.lwrap'));return}
  if(a=='cyes'||a=='cno'){
   const s=getSess(false),w=s.words[s.qi];
   if(w){if(a=='cyes'){s.res[w]=1;st.known[w]=1}else{s.res[w]=0;delete st.known[w]}s.qi=nextUndoneIdx(s,s.qi+1);save()}
@@ -383,7 +462,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,.ex,[da
  if(a=='retry'){const s=getSess(false),unk=s.words.filter(w=>s.res[w]===0);if(unk.length){makeSess(unk);listScroll=0;renderStudy(false)}return}
  if(a=='nextbatch'||a=='newbatch'){
   const s=getSess(false),stInfo=sessStats(s);
-  if(a=='newbatch'&&stInfo.done<stInfo.tot&&!confirm(`当前这组进度为 ${stInfo.done}/${stInfo.tot}，确定跳过并换一批新词吗？`))return;
+  if(stInfo.rem>0&&!confirm(`当前这组还有 ${stInfo.rem} 个未标为已会，确定换一批新词吗？（未会词仍留在词库中）`))return;
   getSess(true);listScroll=0;renderStudy(false);return;
  }
  if(a=='exp'){const b=new Blob([JSON.stringify(st)],{type:'application/json'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='cet6-progress.json';l.click();return}
