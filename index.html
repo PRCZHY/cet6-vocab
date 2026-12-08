@@ -5,9 +5,9 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3a56e8">
 <link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#f2f4f8;--sf:#fff;--ink:#172036;--sub:#5d6882;--line:#e1e5ee;--ac:#3a56e8;--acs:#e8ecfd;--jade:#0e9f83;--amb:#e49b1a;--chip:#e8ecf7;--sh:0 1px 2px rgba(23,32,54,.06),0 8px 24px rgba(23,32,54,.06);
+:root{--bg:#f2f4f8;--sf:#fff;--ink:#172036;--sub:#5d6882;--line:#e1e5ee;--ac:#3a56e8;--acs:#e8ecfd;--jade:#0e9f83;--jades:#e6f7f3;--rose:#d9485f;--roses:#fdecee;--amb:#e49b1a;--chip:#e8ecf7;--sh:0 1px 2px rgba(23,32,54,.06),0 8px 24px rgba(23,32,54,.06);
 --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Noto Serif SC","Songti SC",serif;--sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1220;--sf:#171c2e;--ink:#e9ecf6;--sub:#9aa3bd;--line:#262d45;--ac:#8aa0ff;--acs:#222a4d;--jade:#3ccfa8;--amb:#f0b74a;--chip:#20263d;--sh:none}}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1220;--sf:#171c2e;--ink:#e9ecf6;--sub:#9aa3bd;--line:#262d45;--ac:#8aa0ff;--acs:#222a4d;--jade:#3ccfa8;--jades:#15362f;--rose:#ff7a8f;--roses:#3b1e26;--amb:#f0b74a;--chip:#20263d;--sh:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
@@ -69,18 +69,71 @@ mark{background:none;color:var(--ac);font-weight:700;border-bottom:2px solid var
 .page{display:none;grid-column:2/4;overflow:auto}
 body[data-tab=cards] #lp,body[data-tab=cards] #dp,body[data-tab=prog] #lp,body[data-tab=prog] #dp{display:none}
 body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
-.inner{max-width:640px;margin:0 auto;padding:28px 20px 90px}
-.inner h2{font:700 26px var(--serif);margin:0 0 4px}.inner p.s{color:var(--sub);margin:0 0 18px}
-.fc{background:var(--sf);border-radius:24px;box-shadow:var(--sh);min-height:380px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.inner{max-width:720px;margin:0 auto;padding:24px 20px 90px}
+.inner h2{font:700 26px var(--serif);margin:0 0 4px}.inner p.s{color:var(--sub);margin:0 0 14px}
+/* 刷词头部与模式切换 */
+.shead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.seg{display:inline-flex;background:var(--chip);padding:3px;border-radius:12px;gap:2px}
+.seg button{padding:5px 14px;border-radius:9px;font-size:13px;color:var(--sub);font-weight:500}
+.seg button.on{background:var(--sf);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
+.sbar .sp{flex:1}
+.tbtn{padding:5px 12px;border-radius:99px;background:var(--sf);color:var(--sub);font-size:13px;border:1px solid var(--line)}
+.tbtn.on{background:var(--acs);color:var(--ac);border-color:transparent;font-weight:600}
+.tbtn.pri{background:var(--ac);color:#fff;border-color:transparent;font-weight:600}
+.tbtn.warn{background:var(--roses);color:var(--rose);border-color:transparent;font-weight:600}
+/* 闪卡 */
+.fc{background:var(--sf);border-radius:24px;box-shadow:var(--sh);min-height:360px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
 .fc .hw{font-size:46px;margin:0}.fc .back{text-align:left;width:100%;margin-top:18px}
 .fc .hint{color:var(--sub);font-size:13px;margin-top:20px}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .act button{padding:14px;border-radius:16px;font-weight:600;font-size:16px}
 .no{background:var(--chip);color:var(--sub)}.yes{background:var(--jade);color:#fff}
-.cnt{display:flex;justify-content:space-between;color:var(--sub);font-size:13px;margin-bottom:10px}
-.pg{height:6px;border-radius:9px;background:var(--chip);overflow:hidden;margin:6px 0 2px}.pg i{display:block;height:100%;background:var(--jade);border-radius:9px;transition:width .4s}
+.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--sub)}
+.cfoot button{padding:6px 10px;border-radius:8px;color:var(--sub)}.cfoot button:hover{background:var(--chip)}
+/* 列表形刷词 */
+.lcard{background:var(--sf);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.lrow{display:flex;align-items:flex-start;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line);transition:background .15s}
+.lrow:last-child{border:0}
+.lrow.ok{background:var(--jades)}
+.lrow.ok .lw{opacity:.72}
+.lrow.bad{background:var(--roses)}
+.lnum{font:600 12px var(--sans);color:var(--sub);min-width:22px;padding-top:5px;text-align:right;flex:none;opacity:.75}
+.lmain{flex:1;min-width:0;cursor:pointer}
+.ltop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lw{font:700 19px/1.25 var(--serif);color:var(--ink)}
+.lph{font:13px var(--serif);color:var(--sub)}
+.lspk{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;color:var(--ac);background:var(--acs);flex:none}
+.lspk svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.linfo{font-size:12px;color:var(--sub);padding:2px 7px;border-radius:6px;background:var(--chip)}
+.lmean{margin-top:6px;font-size:14px;line-height:1.55;color:var(--ink)}
+.lmean .mp{font:italic 600 13px var(--serif);color:var(--ac);margin-right:5px}
+.lmean div+div{margin-top:2px}
+.lmask{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:8px;background:var(--chip);color:var(--sub);font-size:13px;user-select:none}
+.lacts{display:flex;gap:6px;flex:none;padding-top:2px}
+.lbtn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--chip);color:var(--sub);transition:transform .1s,background .15s}
+.lbtn:active{transform:scale(.93)}
+.lbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lbtn.bad.on{background:var(--rose);color:#fff}
+.lbtn.ok.on{background:var(--jade);color:#fff}
+.lbanner{background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:16px 18px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+/* 详情弹窗（列表/闪卡直接看完整释义与例句，关闭保留滚动位置） */
+#dm{position:fixed;inset:0;z-index:40;background:rgba(14,18,32,.48);display:none;align-items:flex-end;justify-content:center}
+#dm.open{display:flex}
+.dmbox{background:var(--bg);width:100%;max-width:720px;max-height:88vh;border-radius:20px 20px 0 0;overflow:auto;box-shadow:0 -8px 32px rgba(0,0,0,.22)}
+.dmtop{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dmtop .sp{flex:1}
+.dmbody{padding:14px 20px 40px}
+.cnt{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:13px;margin-bottom:6px}
+.pg{height:7px;border-radius:9px;background:var(--chip);overflow:hidden;margin:6px 0 2px;display:flex}.pg i{display:block;height:100%;background:var(--jade);transition:width .3s}.pg i.bad{background:var(--rose)}
 .stat{padding:16px 18px;margin-bottom:12px}.stat .t{display:flex;justify-content:space-between}.stat b{font:700 18px var(--serif)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btns button{padding:9px 16px;border-radius:12px;background:var(--sf);box-shadow:var(--sh)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btns button{padding:10px 16px;border-radius:12px;background:var(--sf);box-shadow:var(--sh);font-weight:500}
+.btns button.pri{background:var(--ac);color:#fff}
+@media(min-width:900px){
+ #dm{align-items:center;padding:24px}
+ .dmbox{border-radius:20px;max-height:84vh}
+ .back-btn{display:none}
+}
 @media(max-width:899px){
  body{overflow:hidden}#app{grid-template-columns:1fr;grid-template-rows:1fr 62px}
  nav{grid-row:2;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--line);padding:4px 0 env(safe-area-inset-bottom);gap:0}
@@ -89,15 +142,15 @@ body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
  #dp{position:fixed;inset:0;z-index:20;transform:translateX(100%);transition:transform .25s ease;overflow:auto}
  #dp.open{transform:none}body[data-tab=lib] #dp{display:block}
  .dwrap{padding:14px 16px 60px}.hw{font-size:38px}.fc .hw{font-size:38px}
+ .inner{padding:16px 14px 84px}.lrow{padding:12px 12px}.lw{font-size:18px}
 }
-@media(min-width:900px){.back-btn{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body data-tab="lib">
 <div id="app">
 <nav>
  <div class="logo">六</div>
  <button data-tab="lib" class="on"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6"/></svg>词库</button>
- <button data-tab="cards"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/></svg>闪卡</button>
+ <button data-tab="cards"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/></svg>刷词</button>
  <button data-tab="prog"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>进度</button>
 </nav>
 <section class="pane" id="lp">
@@ -111,20 +164,25 @@ body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
 <section class="pane page" id="cp"><div class="inner" id="cpi"></div></section>
 <section class="pane page" id="gp"><div class="inner" id="gpi"></div></section>
 </div>
+<div id="dm" role="dialog" aria-modal="true"><div class="dmbox"><div class="dmtop" id="dmt"></div><div class="dmbody" id="dmb"></div></div></div>
 <script src="data.js"></script>
 <script>
-const W=window.WORDS,$=s=>document.querySelector(s);
-const st=Object.assign({known:{},star:{}},JSON.parse(localStorage.cet6||'{}'));
+const W=window.WORDS,$=s=>document.querySelector(s),WM=Object.fromEntries(W.map(e=>[e.w,e]));
+const rawSt=JSON.parse(localStorage.cet6||'{}');
+const st=Object.assign({known:{},star:{},sess:{},ui:{}},rawSt);
+st.known=st.known||{};st.star=st.star||{};st.sess=st.sess||{};
+st.ui=Object.assign({mode:'list',scope:'h6',sort:'f',hide:1,todo:0},st.ui||{});
 const save=()=>localStorage.cet6=JSON.stringify(st);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const I={spk:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
  star:'<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
  ok:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+ no:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
  prev:'<svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'};
 const SC={h6:'六级高频400',h4:'四级高频400',six:'六级★',c4:'四级',all:'全部'},SCN={all:W.length,h6:0,h4:0,six:0,c4:0};
 W.forEach(e=>{for(const k in SCN)if(k!='all'&&e[k])SCN[k]++});
-let scope='h6',status='all',sort='f',list=[],cur=-1,shown=0;const PS=60;
+let scope=SC[st.ui.scope]?st.ui.scope:'h6',status='all',sort=['f','a','r'].includes(st.ui.sort)?st.ui.sort:'f',list=[],cur=-1,shown=0;const PS=60,BATCH=50;
 function chips(){
  $('#chips').innerHTML=Object.keys(SC).map(k=>`<button class="chip ${k==scope?'on':''}" data-sc="${k}">${SC[k]}</button>`).join('');
  $('#chips2').innerHTML=[['all','全部'],['new','未掌握'],['known','已掌握'],['star','收藏']].map(([k,t])=>`<button class="chip ${k==status?'on':''}" data-stt="${k}">${t}</button>`).join('')+
@@ -143,7 +201,7 @@ function hl(txt,w){const s=esc(txt);const stem=w.replace(/(ing|ed|es|s|e|y)$/,''
  try{return s.replace(new RegExp('\\b('+stem.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*)','ig'),'<mark>$1</mark>')}catch(_){return s}}
 function btn(e,t,lab){return `<button class="pb" data-sp="${esc(e.w)}" data-t="${t}">${I.spk}<b>${lab}</b>${esc(t==1?e.uk:(e.us||e.uk))}</button>`}
 function body(e){let h=`<h1 class="hw">${esc(e.w)}</h1><div class="badges">${e.six?'<span class="bd six">六级★</span>':''}${e.c4?'<span class="bd">四级</span>':''}${e.h6||e.h4?'<span class="bd">高频</span>':''}${e.c?`<span class="bd">${e.c}</span>`:''}${e.n?'<span class="bd">学术词汇</span>':''}${e.g?`<span class="bd">${esc(e.g)}</span>`:''}</div>`;
- h+=`<div class="ph">${e.uk?btn(e,1,'英'):''}${e.us?btn(e,2,'美'):(!e.uk?'':'')}</div>`;
+ h+=`<div class="ph">${e.uk?btn(e,1,'英'):''}${e.us?btn(e,2,'美'):''}</div>`;
  h+=`<div class="sec"><h3>释义</h3><div class="card">${e.t.map(t=>`<div class="mean">${t[0]?`<span class="pos">${esc(t[0])}.</span>`:''}<span class="cn">${esc(t[1])}</span>${t[2]?`<div class="en">${esc(t[2])}</div>`:''}</div>`).join('')}</div></div>`;
  if(e.p.length)h+=`<div class="sec"><h3>固定词组与搭配</h3><div class="card">${e.p.map(p=>`<div class="phr"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div></div>`;
  if(e.s.length)h+=`<div class="sec"><h3>例句（点击朗读）</h3><div class="card">${e.s.map(s=>`<div class="ex" data-say="${esc(s[0])}"><div class="e">${hl(s[0],e.w)}</div><div class="c">${esc(s[1])}</div></div>`).join('')}</div></div>`;
@@ -161,45 +219,182 @@ function open(i,push){if(i<0||i>=list.length)return;cur=i;const e=list[i];
  document.querySelectorAll('.row.sel').forEach(r=>r.classList.remove('sel'));const r=document.querySelector(`.row[data-i="${i}"]`);if(r){r.classList.add('sel');if(innerWidth>=900)r.scrollIntoView({block:'nearest'})}
  if(innerWidth<900){$('#dp').classList.add('open');if(push!==false)history.pushState({d:1},'')}}
 function close(){$('#dp').classList.remove('open')}
-addEventListener('popstate',close);
+addEventListener('popstate',()=>{close();closeModal()});
 function speak(w,t){const a=new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(w)}&type=${t}`);a.onerror=()=>tts(w,t);a.play().catch(()=>tts(w,t))}
 function tts(w,t){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(w);u.lang=t==1?'en-GB':'en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}
 function toggle(k,w){st[k][w]?delete st[k][w]:st[k][w]=1;save()}
-/* 闪卡 */
-let q=[],qi=0,flip=false,mastered=0;
-function startCards(){q=W.filter(e=>(scope=='all'||e[scope])&&!st.known[e.w]);if(sort=='f')q.sort((a,b)=>(b.f||0)-(a.f||0));else q.sort(()=>Math.random()-.5);q=q.slice(0,50);qi=0;flip=false;mastered=0;card()}
-function card(){const el=$('#cpi');
- if(qi>=q.length){el.innerHTML=`<h2>${q.length?'这一组完成了':'没有可学的词'}</h2><p class="s">${q.length?`本组 ${q.length} 词，已掌握 ${mastered} 个。`:'当前范围的词都已掌握。到“词库”切换范围，或清除进度。'}</p><div class="btns"><button data-act="again">再来一组</button></div>`;return}
- const e=q[qi];
- el.innerHTML=`<h2>闪卡</h2><p class="s">范围：${SC[scope]}。点卡片翻面，认识的词会记为已掌握。</p><div class="cnt"><span>${qi+1} / ${q.length}</span><span>范围可在词库页修改</span></div><div class="pg"><i style="width:${qi/q.length*100}%"></i></div><div style="height:12px"></div>
- <div class="fc" id="fc"><h1 class="hw">${esc(e.w)}</h1><div class="ph" style="justify-content:center;margin-top:12px">${e.uk?btn(e,1,'英'):''}${e.us?btn(e,2,'美'):''}</div>
- ${flip?`<div class="back"><div class="card" style="box-shadow:none;background:var(--bg)">${e.t.slice(0,3).map(t=>`<div class="mean">${t[0]?`<span class="pos">${esc(t[0])}.</span>`:''}<span class="cn">${esc(t[1])}</span></div>`).join('')}</div>${e.p[0]?`<div class="phr"><b>${esc(e.p[0][0])}</b><span>${esc(e.p[0][1])}</span></div>`:''}${(e.s[0]||e.x[0])?`<div class="ex" style="border:0" data-say="${esc((e.s[0]||e.x[0])[0])}"><div class="e">${hl((e.s[0]||e.x[0])[0],e.w)}</div><div class="c">${esc((e.s[0]||e.x[0])[1])}</div></div>`:''}</div>`:'<div class="hint">点击翻面看释义</div>'}</div>
- <div class="act"><button class="no" data-act="no">不认识</button><button class="yes" data-act="yes">认识</button></div>`;
- $('#fc').onclick=ev=>{if(ev.target.closest('.pb,.ex'))return;flip=!flip;card()}}
+/* 详情弹窗（供刷词模式查看完整词条，不丢滚动位置） */
+let modalW='';
+function openModal(w){const e=WM[w];if(!e)return;modalW=w;
+ $('#dmt').innerHTML=`<button class="ib" data-act="mclose" aria-label="关闭">${I.no}</button><span class="sp" style="font-weight:600;color:var(--sub);font-size:14px">词条详情</span>
+  <button class="ib ${st.star[w]?'on':''}" data-act="mstar" aria-label="收藏">${I.star}</button>
+  <button class="ib ok ${st.known[w]?'on':''}" data-act="mknown" aria-label="已掌握">${I.ok}</button>`;
+ $('#dmb').innerHTML=body(e);$('#dm').classList.add('open');$('.dmbox').scrollTop=0}
+function closeModal(){$('#dm').classList.remove('open');modalW=''}
+$('#dm').addEventListener('click',ev=>{if(ev.target===$('#dm'))closeModal()});
+/* 刷词（持久化进度 + 列表/闪卡双模式共享同一批次） */
+let flip=false,rev={},listScroll=0;
+function makeSess(words){st.sess[scope]={words,qi:0,res:{},sort};save();rev={};flip=false;return st.sess[scope]}
+function getSess(forceNew){
+ let s=st.sess[scope];
+ if(!forceNew&&s&&Array.isArray(s.words)){
+  s.words=s.words.filter(w=>WM[w]);s.res=s.res||{};
+  if(s.words.length)return s;
+ }
+ let pool=W.filter(e=>(scope=='all'||e[scope])&&!st.known[e.w]);
+ if(sort=='f')pool.sort((a,b)=>(b.f||0)-(a.f||0));
+ else if(sort=='r')pool.sort(()=>Math.random()-.5);
+ return makeSess(pool.slice(0,BATCH).map(e=>e.w));
+}
+function sessStats(s){
+ let ok=0,bad=0;
+ for(const w of s.words){if(s.res[w]===1)ok++;else if(s.res[w]===0)bad++}
+ return {tot:s.words.length,ok,bad,done:ok+bad};
+}
+function nextUndoneIdx(s,from){
+ for(let i=from;i<s.words.length;i++)if(s.res[s.words[i]]===undefined)return i;
+ for(let i=0;i<Math.min(from,s.words.length);i++)if(s.res[s.words[i]]===undefined)return i;
+ return s.words.length;
+}
+function studyHeader(s,stInfo){
+ const mode=st.ui.mode,rem=W.filter(e=>(scope=='all'||e[scope])&&!st.known[e.w]).length;
+ const okP=stInfo.tot?stInfo.ok/stInfo.tot*100:0,badP=stInfo.tot?stInfo.bad/stInfo.tot*100:0;
+ return `<div class="shead"><h2>刷词</h2>
+  <div class="seg"><button class="${mode=='list'?'on':''}" data-mode="list">列表</button><button class="${mode=='card'?'on':''}" data-mode="card">闪卡</button></div></div>
+  <div class="chips" style="padding:0;margin-bottom:8px">${Object.keys(SC).map(k=>`<button class="chip ${k==scope?'on':''}" data-ssc="${k}">${SC[k]}</button>`).join('')}</div>
+  <div class="cnt" id="smeta"><span>本组进度 <b>${stInfo.done} / ${stInfo.tot}</b> · 认识 ${stInfo.ok} · 不认识 ${stInfo.bad}</span><span>词库剩余未掌握 ${rem}</span></div>
+  <div class="pg" id="spg"><i style="width:${okP}%"></i><i class="bad" style="width:${badP}%"></i></div>
+  <div class="sbar">
+   ${mode=='list'?`<button class="tbtn ${st.ui.hide?'on':''}" data-act="thide">${st.ui.hide?'遮挡释义中':'全部显示中'}</button>
+   <button class="tbtn ${st.ui.todo?'on':''}" data-act="ttodo">${st.ui.todo?'只看未刷':'全部本组词'}</button>`:''}
+   ${[['f','词频'],['a','字母'],['r','随机']].map(([k,t])=>`<button class="tbtn ${k==sort?'on':''}" data-ssrt="${k}">${t}</button>`).join('')}
+   <span class="sp"></span>
+   ${stInfo.bad?`<button class="tbtn warn" data-act="retry">重刷不认识 (${stInfo.bad})</button>`:''}
+   <button class="tbtn" data-act="newbatch">换一批</button>
+  </div>`;
+}
+function listRowHtml(w,idx,s){
+ const e=WM[w],r=s.res[w],show=!st.ui.hide||rev[w]||r===0;
+ const ph=e.uk||e.us;
+ const means=e.t.map(t=>`<div>${t[0]?`<span class="mp">${esc(t[0])}.</span>`:''}${esc(t[1])}</div>`).join('');
+ return `<div class="lrow ${r===1?'ok':r===0?'bad':''}" data-lw="${esc(w)}">
+  <span class="lnum">${idx+1}</span>
+  <div class="lmain" data-act="rev" data-w="${esc(w)}">
+   <div class="ltop"><span class="lw">${esc(e.w)}</span>${ph?`<span class="lph">/${esc(ph)}/</span>`:''}
+    <button class="lspk" data-sp="${esc(e.w)}" data-t="${e.uk?1:2}" aria-label="发音">${I.spk}</button>
+    <button class="linfo" data-act="detail" data-w="${esc(w)}">详情</button></div>
+   ${show?`<div class="lmean">${means}</div>`:`<div class="lmask">轻点查看释义</div>`}
+  </div>
+  <div class="lacts">
+   <button class="lbtn bad ${r===0?'on':''}" data-act="lno" data-w="${esc(w)}" aria-label="不认识">${I.no}</button>
+   <button class="lbtn ok ${r===1?'on':''}" data-act="lyes" data-w="${esc(w)}" aria-label="认识">${I.ok}</button>
+  </div></div>`;
+}
+function updateStudyMeta(s){
+ const stInfo=sessStats(s),rem=W.filter(e=>(scope=='all'||e[scope])&&!st.known[e.w]).length;
+ const m=$('#smeta'),p=$('#spg');
+ if(m)m.innerHTML=`<span>本组进度 <b>${stInfo.done} / ${stInfo.tot}</b> · 认识 ${stInfo.ok} · 不认识 ${stInfo.bad}</span><span>词库剩余未掌握 ${rem}</span>`;
+ if(p){const okP=stInfo.tot?stInfo.ok/stInfo.tot*100:0,badP=stInfo.tot?stInfo.bad/stInfo.tot*100:0;
+  p.innerHTML=`<i style="width:${okP}%"></i><i class="bad" style="width:${badP}%"></i>`}
+ const rb=$('[data-act="retry"]');
+ if(stInfo.bad){if(rb)rb.textContent=`重刷不认识 (${stInfo.bad})`;else renderStudy(true)}
+ else if(rb)rb.remove();
+ if(stInfo.done===stInfo.tot&&stInfo.tot>0&&!$('#lfin'))renderStudy(true);
+}
+function renderStudy(keepScroll){
+ const s=getSess(false),stInfo=sessStats(s),el=$('#cpi'),prevTop=keepScroll?$('#cp').scrollTop:listScroll;
+ if(!s.words.length){
+  el.innerHTML=studyHeader(s,stInfo)+`<div class="card" style="padding:28px 20px;text-align:center"><h3 style="margin:0 0 8px">当前范围的词都已掌握</h3><p class="s" style="margin:0 0 16px">切换上面的词库范围，或在“进度”页清空记录重新开始。</p></div>`;
+  return;
+ }
+ if(st.ui.mode=='list'){
+  const rows=[];
+  s.words.forEach((w,i)=>{if(!st.ui.todo||s.res[w]===undefined)rows.push(listRowHtml(w,i,s))});
+  const doneBanner=stInfo.done===stInfo.tot?`<div class="lbanner" id="lfin"><div><b>本组 ${stInfo.tot} 词已刷完！</b><div style="font-size:13px;color:var(--sub)">认识 ${stInfo.ok} 个 · 不认识 ${stInfo.bad} 个</div></div><div class="btns" style="margin:0">${stInfo.bad?`<button data-act="retry">重刷不认识 (${stInfo.bad})</button>`:''}<button class="pri" data-act="nextbatch">下一组 ${BATCH} 词</button></div></div>`:'';
+  el.innerHTML=studyHeader(s,stInfo)+
+   (rows.length?`<div class="lcard">${rows.join('')}</div>`:`<div class="card" style="padding:28px 20px;text-align:center;color:var(--sub)">未刷词已清空</div>`)+
+   doneBanner+
+   (!doneBanner?`<div class="lbanner"><span style="font-size:13px;color:var(--sub)">进度已自动保存，随时离开下次接着刷</span><div class="btns" style="margin:0">${stInfo.bad?`<button data-act="retry">重刷不认识 (${stInfo.bad})</button>`:''}<button class="pri" data-act="nextbatch">下一组</button></div></div>`:'');
+  if(prevTop)$('#cp').scrollTop=prevTop;
+  return;
+ }
+ /* 闪卡模式 */
+ if(s.qi<0||s.qi>=s.words.length||s.res[s.words[s.qi]]!==undefined){
+  const ni=nextUndoneIdx(s,Math.min(s.qi||0,s.words.length));
+  s.qi=ni;save();
+ }
+ if(s.qi>=s.words.length){
+  el.innerHTML=studyHeader(s,stInfo)+`<div class="card" style="padding:32px 22px;text-align:center"><h3 style="margin:0 0 8px;font-size:22px">本组 ${stInfo.tot} 词已完成</h3><p class="s">认识 ${stInfo.ok} 个，不认识 ${stInfo.bad} 个。</p><div class="btns" style="justify-content:center">${stInfo.bad?`<button data-act="retry">重刷不认识 (${stInfo.bad})</button>`:''}<button class="pri" data-act="nextbatch">下一组 ${BATCH} 词</button></div></div>`;
+  return;
+ }
+ const e=WM[s.words[s.qi]];
+ el.innerHTML=studyHeader(s,stInfo)+`
+  <div class="fc" id="fc"><div style="font-size:12px;color:var(--sub);margin-bottom:8px">第 ${s.qi+1} / ${s.words.length} 词</div><h1 class="hw">${esc(e.w)}</h1><div class="ph" style="justify-content:center;margin-top:12px">${e.uk?btn(e,1,'英'):''}${e.us?btn(e,2,'美'):''}</div>
+  ${flip?`<div class="back"><div class="card" style="box-shadow:none;background:var(--bg)">${e.t.map(t=>`<div class="mean">${t[0]?`<span class="pos">${esc(t[0])}.</span>`:''}<span class="cn">${esc(t[1])}</span></div>`).join('')}</div>${e.p[0]?`<div class="phr"><b>${esc(e.p[0][0])}</b><span>${esc(e.p[0][1])}</span></div>`:''}${(e.s[0]||e.x[0])?`<div class="ex" style="border:0" data-say="${esc((e.s[0]||e.x[0])[0])}"><div class="e">${hl((e.s[0]||e.x[0])[0],e.w)}</div><div class="c">${esc((e.s[0]||e.x[0])[1])}</div></div>`:''}</div>`:'<div class="hint">点击翻面看释义</div>'}</div>
+  <div class="act"><button class="no" data-act="cno">不认识</button><button class="yes" data-act="cyes">认识</button></div>
+  <div class="cfoot"><button data-act="cprev" ${s.qi>0?'':'style="visibility:hidden"'}>← 上一个</button><button data-act="detail" data-w="${esc(e.w)}">查看完整详情</button></div>`;
+ $('#fc').onclick=ev=>{if(ev.target.closest('.pb,.ex'))return;flip=!flip;renderStudy(false)};
+}
+$('#cp').addEventListener('scroll',()=>{if(st.ui.mode=='list')listScroll=$('#cp').scrollTop});
 /* 进度 */
-function prog(){const row=(k)=>{const t=SCN[k],n=W.filter(e=>(k=='all'||e[k])&&st.known[e.w]).length;return `<div class="card stat"><div class="t"><span>${SC[k]}</span><b>${n} / ${t}</b></div><div class="pg"><i style="width:${n/t*100}%"></i></div></div>`};
- $('#gpi').innerHTML=`<h2>学习进度</h2><p class="s">记录只保存在这台设备的浏览器里。换设备前请先导出。</p>${['h6','h4','six','c4','all'].map(row).join('')}<div class="card stat"><div class="t"><span>收藏</span><b>${Object.keys(st.star).length}</b></div></div>
+function prog(){const row=(k)=>{const t=SCN[k],n=W.filter(e=>(k=='all'||e[k])&&st.known[e.w]).length;return `<div class="card stat"><div class="t"><span>${SC[k]}</span><b>${n} / ${t}</b></div><div class="pg"><i style="width:${t?n/t*100:0}%"></i></div></div>`};
+ $('#gpi').innerHTML=`<h2>学习进度</h2><p class="s">记录（含刷词断点）保存在本设备浏览器中，换设备前请先导出。</p>${['h6','h4','six','c4','all'].map(row).join('')}<div class="card stat"><div class="t"><span>收藏</span><b>${Object.keys(st.star).length}</b></div></div>
  <div class="btns"><button data-act="exp">导出进度</button><button data-act="imp">导入进度</button><button data-act="rst">清空进度</button></div>`}
 /* 事件 */
-document.addEventListener('click',ev=>{const t=ev.target.closest('button,.ex');if(!t)return;const d=t.dataset;
- if(d.tab){document.body.dataset.tab=d.tab;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b==t));if(d.tab=='cards')startCards();if(d.tab=='prog')prog();if(d.tab=='lib')close();return}
- if(d.sc){scope=d.sc;apply();return}if(d.srt){sort=d.srt;apply();return}if(d.stt){status=d.stt;apply();return}
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,.ex,[data-act="rev"]');if(!t)return;const d=t.dataset;
+ if(d.tab){document.body.dataset.tab=d.tab;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b==t));
+  if(d.tab=='cards')renderStudy(false);if(d.tab=='prog')prog();if(d.tab=='lib'){close();apply()}return}
+ if(d.sc){scope=d.sc;st.ui.scope=scope;save();apply();return}
+ if(d.srt){sort=d.srt;st.ui.sort=sort;save();apply();return}
+ if(d.stt){status=d.stt;apply();return}
+ if(d.ssc){scope=d.ssc;st.ui.scope=scope;save();flip=false;listScroll=0;renderStudy(false);return}
+ if(d.ssrt){sort=d.ssrt;st.ui.sort=sort;save();const s=getSess(false);if(sessStats(s).done===0)getSess(true);renderStudy(false);return}
+ if(d.mode){st.ui.mode=d.mode;save();flip=false;renderStudy(false);return}
  if(d.i!=null){open(+d.i);return}
- if(d.sp){speak(d.sp,d.t);return}
+ if(d.sp){ev.stopPropagation();speak(d.sp,d.t);return}
  if(d.say){tts(d.say,2);return}
  const a=d.act;if(!a)return;
- if(a=='close'){history.back()}
- if(a=='prev')open(cur-1,false);if(a=='next')open(cur+1,false);
- if(a=='star'||a=='known'){toggle(a=='star'?'star':'known',list[cur].w);const e=list[cur];$('.bar').outerHTML=bar(e);const r=document.querySelector(`.row[data-i="${cur}"]`);if(r)r.outerHTML=rowH(e,cur)}
- if(a=='yes'){const e=q[qi];st.known[e.w]=1;save();mastered++;qi++;flip=false;card()}
- if(a=='no'){qi++;flip=false;card()}if(a=='again')startCards();
- if(a=='exp'){const b=new Blob([JSON.stringify(st)],{type:'application/json'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='cet6-progress.json';l.click()}
- if(a=='imp'){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const o=JSON.parse(await i.files[0].text());Object.assign(st.known,o.known);Object.assign(st.star,o.star);save();prog();apply()}catch(_){alert('文件格式不对，请选择导出的 cet6-progress.json')}};i.click()}
- if(a=='rst'&&confirm('确定清空所有已掌握和收藏记录吗？此操作无法撤销。')){st.known={};st.star={};save();prog();apply()}});
+ if(a=='close'){history.back();return}
+ if(a=='mclose'){closeModal();return}
+ if(a=='detail'){ev.stopPropagation();openModal(d.w);return}
+ if(a=='mstar'&&modalW){toggle('star',modalW);openModal(modalW);return}
+ if(a=='mknown'&&modalW){toggle('known',modalW);const s=st.sess[scope];if(s&&s.words.includes(modalW)){if(st.known[modalW])s.res[modalW]=1;else delete s.res[modalW];save();renderStudy(true)}openModal(modalW);return}
+ if(a=='prev'){open(cur-1,false);return}if(a=='next'){open(cur+1,false);return}
+ if(a=='star'||a=='known'){toggle(a=='star'?'star':'known',list[cur].w);const e=list[cur];$('.bar').outerHTML=bar(e);const r=document.querySelector(`.row[data-i="${cur}"]`);if(r)r.outerHTML=rowH(e,cur);return}
+ if(a=='thide'){st.ui.hide=st.ui.hide?0:1;save();rev={};renderStudy(true);return}
+ if(a=='ttodo'){st.ui.todo=st.ui.todo?0:1;save();renderStudy(false);return}
+ if(a=='rev'){if(ev.target.closest('button'))return;const w=d.w;if(!st.ui.hide)return;rev[w]=!rev[w];const s=getSess(false),idx=s.words.indexOf(w),row=t.closest('.lrow');if(row&&idx>=0)row.outerHTML=listRowHtml(w,idx,s);return}
+ if(a=='lyes'||a=='lno'){
+  const w=d.w,s=getSess(false),val=a=='lyes'?1:0;
+  if(s.res[w]===val){delete s.res[w];if(val===1)delete st.known[w]}
+  else{s.res[w]=val;if(val===1)st.known[w]=1;else{delete st.known[w];rev[w]=1}}
+  save();
+  const idx=s.words.indexOf(w),row=t.closest('.lrow');
+  if(st.ui.todo&&s.res[w]!==undefined){if(row)row.remove();if(!$('.lrow'))renderStudy(false);else updateStudyMeta(s)}
+  else{if(row&&idx>=0)row.outerHTML=listRowHtml(w,idx,s);updateStudyMeta(s)}
+  return;
+ }
+ if(a=='cyes'||a=='cno'){
+  const s=getSess(false),w=s.words[s.qi];
+  if(w){if(a=='cyes'){s.res[w]=1;st.known[w]=1}else{s.res[w]=0;delete st.known[w]}s.qi=nextUndoneIdx(s,s.qi+1);save()}
+  flip=false;renderStudy(false);return;
+ }
+ if(a=='cprev'){const s=getSess(false);if(s.qi>0){s.qi--;const w=s.words[s.qi];if(s.res[w]===1)delete st.known[w];delete s.res[w];save();flip=false;renderStudy(false)}return}
+ if(a=='retry'){const s=getSess(false),unk=s.words.filter(w=>s.res[w]===0);if(unk.length){makeSess(unk);listScroll=0;renderStudy(false)}return}
+ if(a=='nextbatch'||a=='newbatch'){
+  const s=getSess(false),stInfo=sessStats(s);
+  if(a=='newbatch'&&stInfo.done<stInfo.tot&&!confirm(`当前这组进度为 ${stInfo.done}/${stInfo.tot}，确定跳过并换一批新词吗？`))return;
+  getSess(true);listScroll=0;renderStudy(false);return;
+ }
+ if(a=='exp'){const b=new Blob([JSON.stringify(st)],{type:'application/json'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='cet6-progress.json';l.click();return}
+ if(a=='imp'){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const o=JSON.parse(await i.files[0].text());Object.assign(st.known,o.known||{});Object.assign(st.star,o.star||{});if(o.sess)Object.assign(st.sess,o.sess);save();prog();apply()}catch(_){alert('文件格式不对，请选择导出的 cet6-progress.json')}};i.click();return}
+ if(a=='rst'&&confirm('确定清空所有已掌握、收藏和刷词断点记录吗？此操作无法撤销。')){st.known={};st.star={};st.sess={};save();prog();apply()}});
 $('#q').oninput=apply;
-document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;const tab=document.body.dataset.tab;
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;
+ if(e.key=='Escape'&&$('#dm').classList.contains('open')){closeModal();return}
+ const tab=document.body.dataset.tab;
  if(tab=='lib'){if(e.key=='ArrowDown'||e.key=='j'){open(cur+1,false);e.preventDefault()}if(e.key=='ArrowUp'||e.key=='k'){open(cur-1,false);e.preventDefault()}}
- if(tab=='cards'){if(e.key==' '){flip=!flip;card();e.preventDefault()}if(e.key=='ArrowRight')document.querySelector('[data-act=yes]')?.click();if(e.key=='ArrowLeft')document.querySelector('[data-act=no]')?.click()}});
+ if(tab=='cards'&&st.ui.mode=='card'){if(e.key==' '){flip=!flip;renderStudy(false);e.preventDefault()}if(e.key=='ArrowRight')$('[data-act=cyes]')?.click();if(e.key=='ArrowLeft')$('[data-act=cno]')?.click();if(e.key=='Backspace')$('[data-act=cprev]')?.click()}});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 apply();
 </script></body></html>
