@@ -5,9 +5,9 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#3a56e8">
 <link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#f2f4f8;--sf:#fff;--ink:#172036;--sub:#5d6882;--line:#e1e5ee;--ac:#3a56e8;--acs:#e8ecfd;--jade:#0e9f83;--jades:#e6f7f3;--rose:#d9485f;--roses:#fdecee;--amb:#e49b1a;--chip:#e8ecf7;--sh:0 1px 2px rgba(23,32,54,.06),0 8px 24px rgba(23,32,54,.06);
+:root{--bg:#f2f4f8;--sf:#fff;--ink:#172036;--sub:#5d6882;--line:#e1e5ee;--ac:#3a56e8;--acs:#e8ecfd;--jade:#0e9f83;--jades:#e6f7f3;--rose:#d9485f;--roses:#fdecee;--amb:#d98a0b;--ambs:#fef4e2;--chip:#e8ecf7;--sh:0 1px 2px rgba(23,32,54,.06),0 8px 24px rgba(23,32,54,.06);
 --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Noto Serif SC","Songti SC",serif;--sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1220;--sf:#171c2e;--ink:#e9ecf6;--sub:#9aa3bd;--line:#262d45;--ac:#8aa0ff;--acs:#222a4d;--jade:#3ccfa8;--jades:#15362f;--rose:#ff7a8f;--roses:#3b1e26;--amb:#f0b74a;--chip:#20263d;--sh:none}}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1220;--sf:#171c2e;--ink:#e9ecf6;--sub:#9aa3bd;--line:#262d45;--ac:#8aa0ff;--acs:#222a4d;--jade:#3ccfa8;--jades:#15362f;--rose:#ff7a8f;--roses:#3b1e26;--amb:#f0b74a;--ambs:#382b12;--chip:#20263d;--sh:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
@@ -15,9 +15,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #app{height:100%;display:grid;grid-template-columns:76px 390px 1fr;grid-template-rows:100%}
 nav{background:var(--sf);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0}
 nav .logo{font:700 20px var(--serif);color:var(--ac);margin-bottom:14px}
-nav button{width:60px;padding:9px 0;border-radius:14px;color:var(--sub);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button{width:60px;padding:9px 0;border-radius:14px;color:var(--sub);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
 nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{background:var(--acs);color:var(--ac);font-weight:600}
+nav .nbadge{position:absolute;top:4px;right:6px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--amb);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center}
 .pane{min-height:0;overflow:auto;background:var(--bg)}
 #lp{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--sf)}
 .top{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
@@ -27,12 +28,14 @@ nav button.on{background:var(--acs);color:var(--ac);font-weight:600}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 0}
 .chip{flex:none;padding:4px 11px;border-radius:99px;background:var(--chip);color:var(--sub);font-size:13px}
 .chip.on{background:var(--ac);color:#fff}
-.chips select{flex:none;border:0;background:var(--chip);color:var(--sub);border-radius:99px;padding:5px 10px;font:inherit;font-size:13px}
 #list{flex:1;overflow:auto;overscroll-behavior:contain}
 .row{display:flex;gap:10px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;text-align:left}
 .row:hover{background:var(--bg)}.row.sel{background:var(--acs)}
 .row .w{font:600 17px var(--serif)}.row .m{color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .mid{flex:1;min-width:0}.dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);flex:none}.dot.k{background:var(--jade);border-color:var(--jade)}
+.row .mid{flex:1;min-width:0}
+.dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.dot.k{background:var(--jade);border-color:var(--jade)}
+.dot.s{background:var(--ac);border-color:var(--ac)}
 .st{color:var(--amb);font-size:14px}
 .empty{padding:40px 24px;color:var(--sub);text-align:center}
 /* detail */
@@ -53,12 +56,12 @@ nav button.on{background:var(--acs);color:var(--ac);font-weight:600}
 .pb b{font:600 12px var(--sans);color:var(--ink)}.pb:active{transform:scale(.97)}
 .sec{margin-top:22px}.sec h3{margin:0 0 8px;font-size:14px;color:var(--sub);font-weight:600}
 .card{background:var(--sf);border-radius:16px;padding:6px 18px;box-shadow:var(--sh)}
-.mean{padding:12px 0;border-bottom:1px solid var(--line)}.mean:last-child{border:0}
+.mean{padding:11px 0;border-bottom:1px solid var(--line)}.mean:last-child{border:0}
 .mean .pos{font:italic 600 14px var(--serif);color:var(--ac);margin-right:8px}.mean .cn{font-size:17px}
 .mean .en{color:var(--sub);font-size:13px;margin-top:2px}
 .phr{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}.phr:last-child{border:0}
-.phr b{font:600 16px var(--serif)}.phr span{color:var(--sub);text-align:right}
-.ex{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.ex:last-child{border:0}
+.phr b{font:600 15px var(--serif)}.phr span{color:var(--sub);text-align:right;font-size:14px}
+.ex{padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.ex:last-child{border:0}
 .ex .e{font:17px/1.55 var(--serif)}.ex .c{color:var(--sub);font-size:14px;margin-top:2px}.ex .s{font-size:12px;color:var(--sub);opacity:.8;margin-top:2px}
 mark{background:none;color:var(--ac);font-weight:700;border-bottom:2px solid var(--acs)}
 .tags{display:flex;gap:6px;flex-wrap:wrap}.tg{padding:3px 11px;border-radius:99px;background:var(--chip);font:14px var(--serif)}
@@ -69,7 +72,7 @@ mark{background:none;color:var(--ac);font-weight:700;border-bottom:2px solid var
 .page{display:none;grid-column:2/4;overflow:auto}
 body[data-tab=cards] #lp,body[data-tab=cards] #dp,body[data-tab=prog] #lp,body[data-tab=prog] #dp{display:none}
 body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
-.inner{max-width:720px;margin:0 auto;padding:24px 20px 90px}
+.inner{max-width:720px;margin:0 auto;padding:22px 20px 92px}
 .inner h2{font:700 26px var(--serif);margin:0 0 4px}.inner p.s{color:var(--sub);margin:0 0 14px}
 /* 刷词头部与模式切换 */
 .shead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
@@ -78,19 +81,48 @@ body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
 .seg button.on{background:var(--sf);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .sbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
 .sbar .sp{flex:1}
-.tbtn{padding:5px 12px;border-radius:99px;background:var(--sf);color:var(--sub);font-size:13px;border:1px solid var(--line)}
+.tbtn{padding:5px 11px;border-radius:99px;background:var(--sf);color:var(--sub);font-size:12.5px;border:1px solid var(--line)}
 .tbtn.on{background:var(--acs);color:var(--ac);border-color:transparent;font-weight:600}
-.tbtn.pri{background:var(--ac);color:#fff;border-color:transparent;font-weight:600}
-.tbtn.warn{background:var(--roses);color:var(--rose);border-color:transparent;font-weight:600}
-/* 闪卡 */
-.fc{background:var(--sf);border-radius:24px;box-shadow:var(--sh);min-height:360px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
-.fc .hw{font-size:46px;margin:0}.fc .back{text-align:left;width:100%;margin-top:18px}
-.fc .hint{color:var(--sub);font-size:13px;margin-top:20px}
-.act{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.act button{padding:14px;border-radius:16px;font-weight:600;font-size:16px}
-.no{background:var(--chip);color:var(--sub)}.yes{background:var(--jade);color:#fff}
-.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--sub)}
-.cfoot button{padding:6px 10px;border-radius:8px;color:var(--sub)}.cfoot button:hover{background:var(--chip)}
+.tbtn.due{background:var(--ambs);color:var(--amb);border-color:transparent;font-weight:600}
+/* 不背精学卡片 */
+.bb{background:var(--sf);border-radius:24px;box-shadow:var(--sh);padding:20px 22px 24px;min-height:360px;display:flex;flex-direction:column}
+.bbtop{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.bbtag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--acs);color:var(--ac)}
+.bbtag.rev{background:var(--ambs);color:var(--amb)}
+.bbdots{display:inline-flex;gap:5px;align-items:center;margin-left:2px}
+.bbdots i{width:8px;height:8px;border-radius:50%;background:var(--chip);transition:background .2s}
+.bbdots i.on{background:var(--jade)}
+.bbtop .sp{flex:1}
+.bbact{padding:4px 10px;border-radius:9px;background:var(--chip);color:var(--sub);font-size:12px;font-weight:500}
+.bbact:hover{background:var(--acs);color:var(--ac)}
+.bbact.st.on{background:var(--ambs);color:var(--amb)}
+.bbhero{text-align:center;padding:22px 6px 14px;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.bbhero.ans{padding:4px 0 10px;flex:0;align-items:flex-start;text-align:left}
+.bbhero .hw{font-size:44px;margin:0 0 10px}.bbhero.ans .hw{font-size:34px;margin:0 0 8px}
+.bbhint{width:100%;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--bg);text-align:left;cursor:pointer}
+.bbhint .hl{font-size:12px;font-weight:600;color:var(--amb);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.bbhint .e{font:17px/1.55 var(--serif);color:var(--ink)}
+.bbans{margin-top:6px;display:flex;flex-direction:column;gap:12px}
+.bbbox{background:var(--bg);border-radius:14px;padding:6px 14px}
+.bbbox .mean{padding:8px 0}.bbbox .mean .cn{font-size:16px}
+.bbsec{font-size:12px;font-weight:600;color:var(--sub);margin:2px 0 4px}
+.bbbtns{display:grid;gap:10px;margin-top:14px}
+.bbbtns.c3{grid-template-columns:1fr 1fr 1fr}
+.bbbtns.c2{grid-template-columns:1fr 1fr}
+.bbbtns.c1{grid-template-columns:1fr}
+.bbbtns button{padding:14px 10px;border-radius:16px;font-weight:600;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:1px;transition:transform .1s}
+.bbbtns button:active{transform:scale(.97)}
+.bbbtns button small{font-size:11px;font-weight:400;opacity:.8}
+.b-know{background:var(--jade);color:#fff}
+.b-fuz{background:var(--ambs);color:var(--amb)}
+.b-fgt{background:var(--roses);color:var(--rose)}
+.b-pri{background:var(--ac);color:#fff}
+.b-sub{background:var(--chip);color:var(--sub)}
+.bbfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px;color:var(--sub)}
+.bbfoot button{padding:5px 9px;border-radius:8px;color:var(--sub)}.bbfoot button:hover{background:var(--chip)}
+.bbsum{display:flex;flex-direction:column;gap:6px;margin:14px 0;text-align:left;max-height:260px;overflow:auto}
+.bbsum-r{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-radius:10px;background:var(--bg);font-size:14px}
+.bbsum-r b{font-family:var(--serif);font-size:16px}.bbsum-r span{font-size:12px;color:var(--sub)}
 /* 列表形刷词（左滑标已会并移出） */
 .lcard{background:var(--sf);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
 .lwrap{position:relative;overflow:hidden;border-bottom:1px solid var(--line);transition:height .22s ease,opacity .2s ease,border-width .2s ease}
@@ -118,20 +150,22 @@ body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
 #toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 #toast b{font-family:var(--serif);font-weight:700}
 #toast button{padding:4px 11px;border-radius:8px;background:rgba(255,255,255,.16);color:#8ec5ff;font-weight:600;flex:none}
-@media(prefers-color-scheme:dark){#toast{background:#2a3350}}
-@media(max-width:899px){#toast{bottom:76px}}
-/* 详情弹窗（列表/闪卡直接看完整释义与例句，关闭保留滚动位置） */
+/* 详情弹窗 */
 #dm{position:fixed;inset:0;z-index:40;background:rgba(14,18,32,.48);display:none;align-items:flex-end;justify-content:center}
 #dm.open{display:flex}
 .dmbox{background:var(--bg);width:100%;max-width:720px;max-height:88vh;border-radius:20px 20px 0 0;overflow:auto;box-shadow:0 -8px 32px rgba(0,0,0,.22)}
 .dmtop{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
 .dmtop .sp{flex:1}
 .dmbody{padding:14px 20px 40px}
-.cnt{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:13px;margin-bottom:6px}
-.pg{height:7px;border-radius:9px;background:var(--chip);overflow:hidden;margin:6px 0 2px;display:flex}.pg i{display:block;height:100%;background:var(--jade);transition:width .3s}.pg i.bad{background:var(--rose)}
-.stat{padding:16px 18px;margin-bottom:12px}.stat .t{display:flex;justify-content:space-between}.stat b{font:700 18px var(--serif)}
+.cnt{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:13px;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.pg{height:7px;border-radius:9px;background:var(--chip);overflow:hidden;margin:6px 0 2px;display:flex}.pg i{display:block;height:100%;background:var(--jade);transition:width .3s}.pg i.srs{background:var(--ac)}
+.stat{padding:16px 18px;margin-bottom:12px}.stat .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.stat b{font:700 18px var(--serif)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi .card{padding:14px 12px;text-align:center}
+.kpi .n{font:700 24px var(--serif);line-height:1.2}.kpi .l{font-size:12px;color:var(--sub);margin-top:2px}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btns button{padding:10px 16px;border-radius:12px;background:var(--sf);box-shadow:var(--sh);font-weight:500}
 .btns button.pri{background:var(--ac);color:#fff}
+@media(prefers-color-scheme:dark){#toast{background:#2a3350}}
 @media(min-width:900px){
  #dm{align-items:center;padding:24px}
  .dmbox{border-radius:20px;max-height:84vh}
@@ -141,11 +175,13 @@ body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
  body{overflow:hidden}#app{grid-template-columns:1fr;grid-template-rows:1fr 62px}
  nav{grid-row:2;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--line);padding:4px 0 env(safe-area-inset-bottom);gap:0}
  nav .logo{display:none}nav button{flex:1;width:auto;border-radius:0;background:none!important}
+ nav .nbadge{top:2px;right:calc(50% - 24px)}
  #lp{grid-row:1;border-right:0}.page{grid-column:1;grid-row:1}
  #dp{position:fixed;inset:0;z-index:20;transform:translateX(100%);transition:transform .25s ease;overflow:auto}
  #dp.open{transform:none}body[data-tab=lib] #dp{display:block}
- .dwrap{padding:14px 16px 60px}.hw{font-size:38px}.fc .hw{font-size:38px}
- .inner{padding:16px 14px 84px}.lrow{padding:12px 12px}.lw{font-size:18px}
+ .dwrap{padding:14px 16px 60px}.hw{font-size:38px}.bbhero .hw{font-size:38px}.bbhero.ans .hw{font-size:30px}
+ .inner{padding:14px 14px 84px}.lrow{padding:12px 12px}.lw{font-size:18px}.bb{padding:16px 16px 18px;min-height:330px}
+ #toast{bottom:76px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body data-tab="lib">
@@ -153,7 +189,7 @@ body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
 <nav>
  <div class="logo">六</div>
  <button data-tab="lib" class="on"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6"/></svg>词库</button>
- <button data-tab="cards"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/></svg>刷词</button>
+ <button data-tab="cards" id="navCards"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/></svg>刷词<span class="nbadge" id="dueBadge" style="display:none"></span></button>
  <button data-tab="prog"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>进度</button>
 </nav>
 <section class="pane" id="lp">
@@ -172,11 +208,13 @@ body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
 <script src="data.js"></script>
 <script>
 const W=window.WORDS,$=s=>document.querySelector(s),WM=Object.fromEntries(W.map(e=>[e.w,e]));
+const DAY=864e5,SRS_DAYS=[0.5,1,2,4,7,15,30]; // 12h → 1d → 2d → 4d → 7d → 15d → 30d → 自动掌握
 const rawSt=JSON.parse(localStorage.cet6||'{}');
-const st=Object.assign({known:{},star:{},sess:{},ui:{}},rawSt);
-st.known=st.known||{};st.star=st.star||{};st.sess=st.sess||{};
-st.ui=Object.assign({mode:'list',scope:'h6',sort:'f',hide:1,todo:0},st.ui||{});
-const save=()=>localStorage.cet6=JSON.stringify(st);
+const st=Object.assign({known:{},star:{},srs:{},sess:{},study:{},ui:{}},rawSt);
+st.known=st.known||{};st.star=st.star||{};st.srs=st.srs||{};st.sess=st.sess||{};st.study=st.study||{};
+st.ui=Object.assign({mode:'bbdc',scope:'h6',sort:'f',hide:1,gsize:15,autoSpk:1},st.ui||{});
+if(st.ui.mode=='card')st.ui.mode='bbdc';
+const save=()=>{localStorage.cet6=JSON.stringify(st);updateDueBadge()};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const I={spk:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
  star:'<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
@@ -187,18 +225,53 @@ const I={spk:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5
 const SC={h6:'六级高频400',h4:'四级高频400',six:'六级★',c4:'四级',all:'全部'},SCN={all:W.length,h6:0,h4:0,six:0,c4:0};
 W.forEach(e=>{for(const k in SCN)if(k!='all'&&e[k])SCN[k]++});
 let scope=SC[st.ui.scope]?st.ui.scope:'h6',status='all',sort=['f','a','r'].includes(st.ui.sort)?st.ui.sort:'f',list=[],cur=-1,shown=0;const PS=60,BATCH=50;
+/* 艾宾浩斯工具 */
+function inScope(e,sc){return sc=='all'||!!e[sc]}
+function getDueWords(sc){
+ const now=Date.now();
+ return W.filter(e=>inScope(e,sc)&&!st.known[e.w]&&st.srs[e.w]&&st.srs[e.w].due<=now)
+  .sort((a,b)=>st.srs[a.w].due-st.srs[b.w].due);
+}
+function getNewWords(sc){
+ let r=W.filter(e=>inScope(e,sc)&&!st.known[e.w]&&!st.srs[e.w]);
+ if(sort=='f')r.sort((a,b)=>(b.f||0)-(a.f||0));
+ else if(sort=='r')r.sort(()=>Math.random()-.5);
+ return r;
+}
+function fmtIntv(days){return days<1?Math.round(days*24)+'小时后':days+'天后'}
+function commitSrs(w,hadErr){
+ const now=Date.now(),curS=st.srs[w];
+ if(!curS){
+  const lv=hadErr?0:1;
+  st.srs[w]={lv,due:now+SRS_DAYS[lv]*DAY,last:now,err:hadErr?1:0};
+  return fmtIntv(SRS_DAYS[lv]);
+ }
+ const lv=hadErr?Math.max(0,curS.lv-1):curS.lv+1;
+ if(lv>=SRS_DAYS.length){
+  st.known[w]=1;delete st.srs[w];
+  return '已彻底掌握';
+ }
+ st.srs[w]={lv,due:now+SRS_DAYS[lv]*DAY,last:now,err:(curS.err||0)+(hadErr?1:0)};
+ return fmtIntv(SRS_DAYS[lv]);
+}
+function updateDueBadge(){
+ const n=getDueWords(scope).length,b=$('#dueBadge');
+ if(!b)return;
+ if(n>0){b.textContent=n>99?'99+':n;b.style.display=''}else b.style.display='none';
+}
+/* 词库页 */
 function chips(){
  $('#chips').innerHTML=Object.keys(SC).map(k=>`<button class="chip ${k==scope?'on':''}" data-sc="${k}">${SC[k]}</button>`).join('');
- $('#chips2').innerHTML=[['all','全部'],['new','未掌握'],['known','已掌握'],['star','收藏']].map(([k,t])=>`<button class="chip ${k==status?'on':''}" data-stt="${k}">${t}</button>`).join('')+
+ $('#chips2').innerHTML=[['all','全部'],['new','未掌握'],['srs','复习中'],['known','已掌握'],['star','收藏']].map(([k,t])=>`<button class="chip ${k==status?'on':''}" data-stt="${k}">${t}</button>`).join('')+
   [['f','词频'],['a','字母'],['r','🔀 随机']].map(([k,t])=>`<button class="chip ${k==sort?'on':''}" data-srt="${k}">${t}</button>`).join('');}
 function match(e,q){return !q||e.w.toLowerCase().includes(q)||e.t.some(t=>t[1].includes(q))||e.p.some(p=>p[0].toLowerCase().includes(q)||p[1].includes(q))}
 function filt(){const q=$('#q').value.trim().toLowerCase();
- let r=W.filter(e=>(scope=='all'||e[scope])&&match(e,q)&&(status=='all'||(status=='known'?st.known[e.w]:status=='star'?st.star[e.w]:!st.known[e.w])));
+ let r=W.filter(e=>inScope(e,scope)&&match(e,q)&&(status=='all'||(status=='known'?st.known[e.w]:status=='srs'?(!st.known[e.w]&&st.srs[e.w]):status=='star'?st.star[e.w]:!st.known[e.w])));
  if(sort=='f')r.sort((a,b)=>(b.f||0)-(a.f||0));if(sort=='r')r.sort(()=>Math.random()-.5);return r}
 function apply(){list=filt();chips();shown=0;$('#list').innerHTML='';$('#list').scrollTop=0;more();
  $('#cnt').textContent=list.length+' 词';if(!list.length)$('#list').innerHTML='<div class="empty">没有符合条件的单词。换个筛选，或清空搜索词。</div>';
  if(innerWidth>=900&&list.length){open(0)}else if(!list.length)$('#dp').innerHTML='<div class="nd">没有可显示的单词</div>'}
-function rowH(e,i){return `<button class="row ${i==cur?'sel':''}" data-i="${i}"><span class="dot ${st.known[e.w]?'k':''}"></span><span class="mid"><span class="w">${esc(e.w)}</span><div class="m">${esc(e.t[0][0]?e.t[0][0]+'. ':'')}${esc(e.t[0][1])}</div></span>${st.star[e.w]?'<span class="st">★</span>':''}</button>`}
+function rowH(e,i){const dc=st.known[e.w]?'k':st.srs[e.w]?'s':'';return `<button class="row ${i==cur?'sel':''}" data-i="${i}"><span class="dot ${dc}"></span><span class="mid"><span class="w">${esc(e.w)}</span><div class="m">${esc(e.t[0][0]?e.t[0][0]+'. ':'')}${esc(e.t[0][1])}</div></span>${st.star[e.w]?'<span class="st">★</span>':''}</button>`}
 function more(){const l=$('#list');if(shown>=list.length)return;l.insertAdjacentHTML('beforeend',list.slice(shown,shown+PS).map((e,j)=>rowH(e,shown+j)).join(''));shown+=PS}
 $('#list').addEventListener('scroll',e=>{const l=e.target;if(l.scrollTop+l.clientHeight>l.scrollHeight-400)more()});
 function hl(txt,w){const s=esc(txt);const stem=w.replace(/(ing|ed|es|s|e|y)$/,'');if(stem.length<3)return s;
@@ -226,8 +299,8 @@ function close(){$('#dp').classList.remove('open')}
 addEventListener('popstate',()=>{close();closeModal()});
 function speak(w,t){const a=new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(w)}&type=${t}`);a.onerror=()=>tts(w,t);a.play().catch(()=>tts(w,t))}
 function tts(w,t){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(w);u.lang=t==1?'en-GB':'en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}
-function toggle(k,w){st[k][w]?delete st[k][w]:st[k][w]=1;save()}
-/* 详情弹窗（供刷词模式查看完整词条，不丢滚动位置） */
+function toggle(k,w){if(st[k][w])delete st[k][w];else{st[k][w]=1;if(k=='known')delete st.srs[w]}save()}
+/* 详情弹窗 */
 let modalW='';
 function openModal(w){const e=WM[w];if(!e)return;modalW=w;
  $('#dmt').innerHTML=`<button class="ib" data-act="mclose" aria-label="关闭">${I.no}</button><span class="sp" style="font-weight:600;color:var(--sub);font-size:14px">词条详情</span>
@@ -236,44 +309,165 @@ function openModal(w){const e=WM[w];if(!e)return;modalW=w;
  $('#dmb').innerHTML=body(e);$('#dm').classList.add('open');$('.dmbox').scrollTop=0}
 function closeModal(){$('#dm').classList.remove('open');modalW=''}
 $('#dm').addEventListener('click',ev=>{if(ev.target===$('#dm'))closeModal()});
-/* 刷词（持久化进度 + 列表左滑消词 / 闪卡双模式共享同一批次） */
-let flip=false,rev={},listScroll=0,undoStack=[],toastTimer=0,swiping=false;
-function makeSess(words){st.sess[scope]={words,qi:0,res:{},sort};save();rev={};flip=false;return st.sess[scope]}
+/* 撤销浮动条 */
+let undoStack=[],toastTimer=0,swiping=false,lastSpoken='';
+function showToast(msg){
+ $('#tmsg').innerHTML=msg;
+ $('#toast').classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),4000);
+}
+function undoDismiss(){
+ const item=undoStack.pop();
+ if(!item)return;
+ if(item.kind=='list'){
+  const s=st.sess[item.scope];
+  if(s){if(item.prevRes===undefined)delete s.res[item.w];else s.res[item.w]=item.prevRes}
+ }else if(item.kind=='master'){
+  const g=st.study[item.scope];
+  if(g){
+   g.done=g.done.filter(x=>x!==item.w);
+   delete g.nextDue[item.w];
+   if(!g.queue.includes(item.w))g.queue.unshift(item.w);
+   g.phase='ask';g.lastAct='';
+  }
+ }
+ if(item.prevKnown)st.known[item.w]=1;else delete st.known[item.w];
+ if(item.prevSrs)st.srs[item.w]=item.prevSrs;else delete st.srs[item.w];
+ save();
+ clearTimeout(toastTimer);$('#toast').classList.remove('show');
+ if(document.body.dataset.tab=='cards'&&item.scope===scope)renderStudy(true);
+}
+/* ===== 模式 A+B：不背精学 + 艾宾浩斯复习 ===== */
+function buildBbdcGroup(pref){
+ const size=st.ui.gsize||15;
+ const due=getDueWords(scope),nw=getNewWords(scope);
+ let picked=[],type=pref||'mix';
+ if(type=='rev'){picked=due.slice(0,size)}
+ else if(type=='new'){picked=nw.slice(0,size)}
+ else{
+  picked=due.slice(0,size);
+  if(picked.length<size)picked=picked.concat(nw.slice(0,size-picked.length));
+ }
+ const words=picked.map(e=>e.w),prog={},need={},isRev={};
+ picked.forEach(e=>{
+  const r=!!st.srs[e.w];
+  isRev[e.w]=r?1:0;
+  prog[e.w]=0;
+  need[e.w]=r?2:3; // 复习词本组 2 轮过关，新词本组 3 轮过关
+ });
+ st.study[scope]={type,size,all:words.slice(),queue:words.slice(),done:[],prog,need,isRev,hadErr:{},nextDue:{},phase:'ask',lastAct:''};
+ save();lastSpoken='';
+ return st.study[scope];
+}
+function getBbdcGroup(forceNew,pref){
+ let g=st.study[scope];
+ if(!forceNew&&g&&Array.isArray(g.all)){
+  g.queue=(g.queue||[]).filter(w=>WM[w]&&!st.known[w]);
+  g.all=g.all.filter(w=>WM[w]);
+  g.done=(g.done||[]).filter(w=>WM[w]);
+  g.nextDue=g.nextDue||{};g.hadErr=g.hadErr||{};g.isRev=g.isRev||{};
+  if(g.all.length)return g;
+ }
+ return buildBbdcGroup(pref);
+}
+function reinsertQueue(g,w,minGap,maxGap){
+ const rest=g.queue.filter(x=>x!==w);
+ const gap=Math.min(rest.length,minGap+Math.floor(Math.random()*(maxGap-minGap+1)));
+ rest.splice(gap,0,w);
+ g.queue=rest;
+}
+function bbdcAction(act){
+ const g=getBbdcGroup(false),w=g.queue[0];
+ if(!w)return;
+ if(act=='know'){
+  g.prog[w]=(g.prog[w]||0)+1;
+  g.phase='ans';g.lastAct='know';
+  save();renderStudy(false);return;
+ }
+ if(act=='fuzzy'){
+  g.phase='hint';g.lastAct='fuzzy';
+  save();renderStudy(false);return;
+ }
+ if(act=='hintok'){
+  g.hadErr[w]=1;
+  // 看提示想起来了：推进但不直接最后一轮通关，保证稍后无提示再考一次
+  g.prog[w]=Math.min((g.prog[w]||0)+1,Math.max(1,(g.need[w]||3)-1));
+  g.phase='ans';g.lastAct='fuzzy';
+  save();renderStudy(false);return;
+ }
+ if(act=='forget'){
+  g.prog[w]=0;g.hadErr[w]=1;
+  g.phase='ans';g.lastAct='forget';
+  save();renderStudy(false);return;
+ }
+ if(act=='wrong'){ // 释义页点击「记错了」反悔
+  g.prog[w]=0;g.hadErr[w]=1;
+  reinsertQueue(g,w,2,3);
+  g.phase='ask';g.lastAct='';lastSpoken='';
+  save();renderStudy(false);return;
+ }
+ if(act=='next'){
+  if(g.lastAct=='forget'){
+   reinsertQueue(g,w,2,3);
+  }else if((g.prog[w]||0)>=(g.need[w]||3)){
+   g.queue.shift();
+   if(!g.done.includes(w))g.done.push(w);
+   g.nextDue[w]=commitSrs(w,!!g.hadErr[w]);
+  }else{
+   reinsertQueue(g,w,3,5);
+  }
+  g.phase='ask';g.lastAct='';lastSpoken='';
+  save();renderStudy(false);return;
+ }
+ if(act=='master'){
+  const prevKnown=!!st.known[w],prevSrs=st.srs[w]?Object.assign({},st.srs[w]):null;
+  st.known[w]=1;delete st.srs[w];
+  g.queue=g.queue.filter(x=>x!==w);
+  if(!g.done.includes(w))g.done.push(w);
+  g.nextDue[w]='已标熟';
+  g.phase='ask';g.lastAct='';lastSpoken='';
+  save();
+  undoStack.push({kind:'master',scope,w,prevKnown,prevSrs});
+  if(undoStack.length>20)undoStack.shift();
+  showToast(`已标熟 <b>${esc(w)}</b>`);
+  renderStudy(false);return;
+ }
+}
+function pickCue(e){
+ const s=e.x[0]||e.s[0];
+ if(s)return {label:e.x[0]?`真题语境提示${s[2]?' · '+s[2]:''}`:'例句语境提示（点击朗读）',en:s[0],say:s[0]};
+ if(e.p[0])return {label:'搭配提示',en:e.p[0][0],say:e.p[0][0]};
+ if(e.t[0]&&e.t[0][2])return {label:'英英释义提示',en:e.t[0][2],say:e.t[0][2]};
+ return null;
+}
+/* ===== 模式 D：列表左滑快刷 ===== */
+let rev={},listScroll=0;
+function makeSess(words){st.sess[scope]={words,qi:0,res:{},sort};save();rev={};return st.sess[scope]}
 function getSess(forceNew){
  let s=st.sess[scope];
  if(!forceNew&&s&&Array.isArray(s.words)){
   s.words=s.words.filter(w=>WM[w]);s.res=s.res||{};
   if(s.words.length)return s;
  }
- let pool=W.filter(e=>(scope=='all'||e[scope])&&!st.known[e.w]);
+ let pool=W.filter(e=>inScope(e,scope)&&!st.known[e.w]);
  if(sort=='f')pool.sort((a,b)=>(b.f||0)-(a.f||0));
  else if(sort=='r')pool.sort(()=>Math.random()-.5);
  return makeSess(pool.slice(0,BATCH).map(e=>e.w));
 }
 function sessStats(s){
- let ok=0,bad=0;
- for(const w of s.words){if(s.res[w]===1)ok++;else if(s.res[w]===0)bad++}
- return {tot:s.words.length,ok,bad,rem:s.words.length-ok,done:ok+bad};
-}
-function nextUndoneIdx(s,from){
- for(let i=from;i<s.words.length;i++)if(s.res[s.words[i]]===undefined)return i;
- for(let i=0;i<Math.min(from,s.words.length);i++)if(s.res[s.words[i]]===undefined)return i;
- return s.words.length;
-}
-function showToast(w){
- $('#tmsg').innerHTML=`已标为已会 <b>${esc(w)}</b>`;
- $('#toast').classList.add('show');
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),4000);
+ let ok=0;
+ for(const w of s.words)if(s.res[w]===1||st.known[w])ok++;
+ return {tot:s.words.length,ok,rem:s.words.length-ok};
 }
 function dismissWord(w,wrap){
  const s=getSess(false);
  if(s.res[w]===1)return;
- const prevRes=s.res[w],prevKnown=!!st.known[w];
- s.res[w]=1;st.known[w]=1;save();
- undoStack.push({scope,w,prevRes,prevKnown});
+ const prevRes=s.res[w],prevKnown=!!st.known[w],prevSrs=st.srs[w]?Object.assign({},st.srs[w]):null;
+ s.res[w]=1;st.known[w]=1;delete st.srs[w];save();
+ undoStack.push({kind:'list',scope,w,prevRes,prevKnown,prevSrs});
  if(undoStack.length>20)undoStack.shift();
- showToast(w);
+ showToast(`已标为已会 <b>${esc(w)}</b>`);
  if(wrap){
   const row=wrap.querySelector('.lrow'),bg=wrap.querySelector('.lbg');
   if(bg){bg.style.opacity='1';bg.textContent='✓ 已标为已会'}
@@ -281,47 +475,12 @@ function dismissWord(w,wrap){
   wrap.style.height=wrap.offsetHeight+'px';
   wrap.offsetHeight;
   wrap.style.height='0px';wrap.style.opacity='0';wrap.style.borderBottomWidth='0';
-  updateStudyMeta(s);
+  updateListMeta(s);
   setTimeout(()=>{wrap.remove();if(!$('.lwrap'))renderStudy(false)},220);
- }else{
-  renderStudy(true);
- }
-}
-function undoDismiss(){
- const item=undoStack.pop();
- if(!item)return;
- const s=st.sess[item.scope];
- if(s){
-  if(item.prevRes===undefined)delete s.res[item.w];else s.res[item.w]=item.prevRes;
- }
- if(item.prevKnown)st.known[item.w]=1;else delete st.known[item.w];
- save();
- clearTimeout(toastTimer);
- $('#toast').classList.remove('show');
- if(document.body.dataset.tab=='cards'&&item.scope===scope)renderStudy(true);
-}
-function studyHeader(s,stInfo){
- const mode=st.ui.mode,bankRem=W.filter(e=>(scope=='all'||e[scope])&&!st.known[e.w]).length;
- const okP=stInfo.tot?stInfo.ok/stInfo.tot*100:0,badP=mode=='card'&&stInfo.tot?stInfo.bad/stInfo.tot*100:0;
- const metaText=mode=='list'
-  ? `本组已会 <b>${stInfo.ok} / ${stInfo.tot}</b> · 剩余不会 ${stInfo.rem}`
-  : `本组进度 <b>${stInfo.done} / ${stInfo.tot}</b> · 认识 ${stInfo.ok} · 不认识 ${stInfo.bad}`;
- return `<div class="shead"><h2>刷词</h2>
-  <div class="seg"><button class="${mode=='list'?'on':''}" data-mode="list">列表</button><button class="${mode=='card'?'on':''}" data-mode="card">闪卡</button></div></div>
-  <div class="chips" style="padding:0;margin-bottom:8px">${Object.keys(SC).map(k=>`<button class="chip ${k==scope?'on':''}" data-ssc="${k}">${SC[k]}</button>`).join('')}</div>
-  <div class="cnt" id="smeta"><span>${metaText}</span><span>词库剩余 ${bankRem}</span></div>
-  <div class="pg" id="spg"><i style="width:${okP}%"></i>${badP?`<i class="bad" style="width:${badP}%"></i>`:''}</div>
-  <div class="sbar">
-   ${mode=='list'?`<button class="tbtn ${st.ui.hide?'on':''}" data-act="thide">${st.ui.hide?'遮挡释义中':'全部显示中'}</button>`:''}
-   ${[['f','词频'],['a','字母'],['r','随机']].map(([k,t])=>`<button class="tbtn ${k==sort?'on':''}" data-ssrt="${k}">${t}</button>`).join('')}
-   <span class="sp"></span>
-   ${mode=='card'&&stInfo.bad?`<button class="tbtn warn" data-act="retry">重刷不认识 (${stInfo.bad})</button>`:''}
-   <button class="tbtn" data-act="newbatch">换一批</button>
-  </div>`;
+ }else renderStudy(true);
 }
 function listRowHtml(w,idx){
- const e=WM[w],show=!st.ui.hide||rev[w];
- const ph=e.uk||e.us;
+ const e=WM[w],show=!st.ui.hide||rev[w],ph=e.uk||e.us;
  const means=e.t.map(t=>`<div>${t[0]?`<span class="mp">${esc(t[0])}.</span>`:''}${esc(t[1])}</div>`).join('');
  return `<div class="lwrap" data-lw="${esc(w)}"><div class="lbg">← 左滑标为已会</div><div class="lrow">
   <span class="lnum">${idx+1}</span>
@@ -334,49 +493,111 @@ function listRowHtml(w,idx){
   <button class="lbtn ok" data-act="lyes" data-w="${esc(w)}" aria-label="标为已会">${I.ok}</button>
  </div></div>`;
 }
-function updateStudyMeta(s){
- const stInfo=sessStats(s),bankRem=W.filter(e=>(scope=='all'||e[scope])&&!st.known[e.w]).length;
+function updateListMeta(s){
+ const stInfo=sessStats(s),bankRem=W.filter(e=>inScope(e,scope)&&!st.known[e.w]).length;
  const m=$('#smeta'),p=$('#spg');
- if(m)m.innerHTML=`<span>本组已会 <b>${stInfo.ok} / ${stInfo.tot}</b> · 剩余不会 ${stInfo.rem}</span><span>词库剩余 ${bankRem}</span>`;
+ if(m)m.innerHTML=`<span>本组已会 <b>${stInfo.ok} / ${stInfo.tot}</b> · 剩余不会 ${stInfo.rem}</span><span>词库未掌握 ${bankRem}</span>`;
  if(p){const okP=stInfo.tot?stInfo.ok/stInfo.tot*100:0;p.innerHTML=`<i style="width:${okP}%"></i>`}
 }
+/* 公共头部 + 双模式渲染 */
+function studyHeader(metaHtml,pct,barHtml){
+ const mode=st.ui.mode;
+ return `<div class="shead"><h2>刷词</h2>
+  <div class="seg"><button class="${mode=='bbdc'?'on':''}" data-mode="bbdc">不背精学</button><button class="${mode=='list'?'on':''}" data-mode="list">列表快刷</button></div></div>
+  <div class="chips" style="padding:0;margin-bottom:8px">${Object.keys(SC).map(k=>`<button class="chip ${k==scope?'on':''}" data-ssc="${k}">${SC[k]}</button>`).join('')}</div>
+  <div class="cnt" id="smeta">${metaHtml}</div>
+  <div class="pg" id="spg"><i style="width:${pct}%"></i></div>
+  <div class="sbar">${barHtml}</div>`;
+}
 function renderStudy(keepScroll){
- const s=getSess(false),stInfo=sessStats(s),el=$('#cpi'),prevTop=keepScroll?$('#cp').scrollTop:listScroll;
- if(!s.words.length){
-  el.innerHTML=studyHeader(s,stInfo)+`<div class="card" style="padding:28px 20px;text-align:center"><h3 style="margin:0 0 8px">当前范围的词都已掌握</h3><p class="s" style="margin:0 0 16px">切换上面的词库范围，或在“进度”页清空记录重新开始。</p></div>`;
-  return;
- }
- if(st.ui.mode=='list'){
-  const rows=[];
-  s.words.forEach((w,i)=>{if(s.res[w]!==1)rows.push(listRowHtml(w,i))});
-  if(!rows.length){
-   el.innerHTML=studyHeader(s,stInfo)+`<div class="card" style="padding:32px 22px;text-align:center"><h3 style="margin:0 0 8px;font-size:22px">本组 ${stInfo.tot} 词已全部清空！</h3><p class="s">这批词都已标为已会，继续下一组吧。</p><div class="btns" style="justify-content:center"><button class="pri" data-act="nextbatch">下一组 ${BATCH} 词</button></div></div>`;
+ const el=$('#cpi'),mode=st.ui.mode;
+ if(mode=='list'){
+  const s=getSess(false),stInfo=sessStats(s),prevTop=keepScroll?$('#cp').scrollTop:listScroll;
+  const bankRem=W.filter(e=>inScope(e,scope)&&!st.known[e.w]).length;
+  const barHtml=`<button class="tbtn ${st.ui.hide?'on':''}" data-act="thide">${st.ui.hide?'遮挡释义中':'全部显示中'}</button>`+
+   [['f','词频'],['a','字母'],['r','随机']].map(([k,t])=>`<button class="tbtn ${k==sort?'on':''}" data-ssrt="${k}">${t}</button>`).join('')+
+   `<span class="sp"></span><button class="tbtn" data-act="newbatch">换一批</button>`;
+  const hdr=studyHeader(`<span>本组已会 <b>${stInfo.ok} / ${stInfo.tot}</b> · 剩余不会 ${stInfo.rem}</span><span>词库未掌握 ${bankRem}</span>`,stInfo.tot?stInfo.ok/stInfo.tot*100:0,barHtml);
+  if(!s.words.length){
+   el.innerHTML=hdr+`<div class="card" style="padding:28px 20px;text-align:center"><h3 style="margin:0 0 8px">当前范围的词都已掌握</h3><p class="s" style="margin:0">切换上方词库范围，或在“进度”页清空记录。</p></div>`;
    return;
   }
-  el.innerHTML=studyHeader(s,stInfo)+`<div class="lcard">${rows.join('')}</div>`+
+  const rows=[];
+  s.words.forEach((w,i)=>{if(s.res[w]!==1&&!st.known[w])rows.push(listRowHtml(w,i))});
+  if(!rows.length){
+   el.innerHTML=hdr+`<div class="card" style="padding:32px 22px;text-align:center"><h3 style="margin:0 0 8px;font-size:22px">本组 ${stInfo.tot} 词已全部清空！</h3><p class="s">这批词都已标为已会，继续下一组吧。</p><div class="btns" style="justify-content:center"><button class="pri" data-act="nextbatch">下一组 ${BATCH} 词</button></div></div>`;
+   return;
+  }
+  el.innerHTML=hdr+`<div class="lcard">${rows.join('')}</div>`+
    `<div class="lbanner"><span style="font-size:13px;color:var(--sub)">← 左滑词块标为已会并移出，剩下的就是不会的（进度自动保存）</span><div class="btns" style="margin:0"><button class="pri" data-act="nextbatch">下一组</button></div></div>`;
   if(prevTop)$('#cp').scrollTop=prevTop;
   return;
  }
- /* 闪卡模式 */
- if(s.qi<0||s.qi>=s.words.length||s.res[s.words[s.qi]]!==undefined){
-  const ni=nextUndoneIdx(s,Math.min(s.qi||0,s.words.length));
-  s.qi=ni;save();
- }
- if(s.qi>=s.words.length){
-  el.innerHTML=studyHeader(s,stInfo)+`<div class="card" style="padding:32px 22px;text-align:center"><h3 style="margin:0 0 8px;font-size:22px">本组 ${stInfo.tot} 词已完成</h3><p class="s">认识 ${stInfo.ok} 个，不认识 ${stInfo.bad} 个。</p><div class="btns" style="justify-content:center">${stInfo.bad?`<button data-act="retry">重刷不认识 (${stInfo.bad})</button>`:''}<button class="pri" data-act="nextbatch">下一组 ${BATCH} 词</button></div></div>`;
+ /* ===== 不背精学模式 ===== */
+ const g=getBbdcGroup(false),dueN=getDueWords(scope).length,newN=getNewWords(scope).length;
+ const tot=g.all.length,doneN=g.done.length;
+ const barHtml=(dueN?`<button class="tbtn due" data-act="bbRev">待复习 ${dueN}</button>`:`<span class="tbtn">待复习 0</span>`)+
+  `<button class="tbtn" data-act="bbSize">${st.ui.gsize}词/组</button>`+
+  `<button class="tbtn ${st.ui.autoSpk?'on':''}" data-act="bbSpk">${st.ui.autoSpk?'自动读音开':'自动读音关'}</button>`+
+  `<span class="sp"></span><button class="tbtn" data-act="bbNew">换一组</button>`;
+ const hdr=studyHeader(`<span>本组通关 <b>${doneN} / ${tot}</b> · 剩余 ${g.queue.length} 词</span><span>未学新词 ${newN}</span>`,tot?doneN/tot*100:0,barHtml);
+ if(!tot){
+  el.innerHTML=hdr+`<div class="card" style="padding:32px 22px;text-align:center"><h3 style="margin:0 0 8px;font-size:20px">${dueN?`有 ${dueN} 个词到期待复习`:'当前范围暂时没有新词或待复习词'}</h3><p class="s">${dueN?'点下方开始艾宾浩斯复习。':'学过的词会在到期时自动回到“待复习”，也可切换上方词库范围。'}</p>${dueN?`<div class="btns" style="justify-content:center"><button class="pri" data-act="bbRev">开始复习 (${dueN})</button></div>`:''}</div>`;
   return;
  }
- const e=WM[s.words[s.qi]];
- el.innerHTML=studyHeader(s,stInfo)+`
-  <div class="fc" id="fc"><div style="font-size:12px;color:var(--sub);margin-bottom:8px">第 ${s.qi+1} / ${s.words.length} 词</div><h1 class="hw">${esc(e.w)}</h1><div class="ph" style="justify-content:center;margin-top:12px">${e.uk?btn(e,1,'英'):''}${e.us?btn(e,2,'美'):''}</div>
-  ${flip?`<div class="back"><div class="card" style="box-shadow:none;background:var(--bg)">${e.t.map(t=>`<div class="mean">${t[0]?`<span class="pos">${esc(t[0])}.</span>`:''}<span class="cn">${esc(t[1])}</span></div>`).join('')}</div>${e.p[0]?`<div class="phr"><b>${esc(e.p[0][0])}</b><span>${esc(e.p[0][1])}</span></div>`:''}${(e.s[0]||e.x[0])?`<div class="ex" style="border:0" data-say="${esc((e.s[0]||e.x[0])[0])}"><div class="e">${hl((e.s[0]||e.x[0])[0],e.w)}</div><div class="c">${esc((e.s[0]||e.x[0])[1])}</div></div>`:''}</div>`:'<div class="hint">点击翻面看释义</div>'}</div>
-  <div class="act"><button class="no" data-act="cno">不认识</button><button class="yes" data-act="cyes">认识</button></div>
-  <div class="cfoot"><button data-act="cprev" ${s.qi>0?'':'style="visibility:hidden"'}>← 上一个</button><button data-act="detail" data-w="${esc(e.w)}">查看完整详情</button></div>`;
- $('#fc').onclick=ev=>{if(ev.target.closest('.pb,.ex'))return;flip=!flip;renderStudy(false)};
+ if(!g.queue.length){
+  const rows=g.all.map(w=>`<div class="bbsum-r"><b>${esc(w)}</b><span>${esc(g.nextDue[w]||'已排期')}</span></div>`).join('');
+  el.innerHTML=hdr+`<div class="card" style="padding:26px 20px;text-align:center"><h3 style="margin:0 0 6px;font-size:22px">本组 ${tot} 词已通关！</h3><p class="s" style="margin-bottom:10px">已按艾宾浩斯遗忘曲线安排下次复习时间</p><div class="bbsum">${rows}</div>
+   <div class="btns" style="justify-content:center">${dueN?`<button class="pri" data-act="bbRev">继续复习 (${dueN})</button>`:''}<button class="${dueN?'':'pri'}" data-act="bbNext">下一组 (${st.ui.gsize}词)</button></div></div>`;
+  return;
+ }
+ const w=g.queue[0],e=WM[w],nd=g.need[w]||3,pg=Math.min(nd,g.prog[w]||0),isR=!!g.isRev[w];
+ const dots=Array.from({length:nd},(_,i)=>`<i class="${i<pg?'on':''}"></i>`).join('');
+ const topBar=`<div class="bbtop"><span class="bbtag ${isR?'rev':''}">${isR?'待复习':'新词'}</span><span class="bbdots" title="本组需过 ${nd} 轮">${dots}</span><span class="sp"></span>
+  <button class="bbact st ${st.star[w]?'on':''}" data-act="bbStar">${st.star[w]?'★ 已藏':'☆ 收藏'}</button>
+  <button class="bbact" data-act="bbMaster">✓ 标熟</button></div>`;
+ const phHtml=`<div class="ph" style="${g.phase=='ans'?'':'justify-content:center'}">${e.uk?btn(e,1,'英'):''}${e.us?btn(e,2,'美'):''}</div>`;
+ if(g.phase=='ask'){
+  el.innerHTML=hdr+`<div class="bb">${topBar}<div class="bbhero"><h1 class="hw">${esc(e.w)}</h1>${phHtml}</div></div>
+   <div class="bbbtns c3">
+    <button class="b-know" data-act="bbKnow">认识<small>验义过关</small></button>
+    <button class="b-fuz" data-act="bbFuzzy">模糊<small>看例句提示</small></button>
+    <button class="b-fgt" data-act="bbForget">忘记<small>看释义重背</small></button>
+   </div>
+   <div class="bbfoot"><span>${g.hadErr[w]?'本组已复现词 · 需无提示再过关':'先回忆词义，再做选择'}</span><button data-act="detail" data-w="${esc(w)}">查看完整词条</button></div>`;
+  if(st.ui.autoSpk&&lastSpoken!==w){lastSpoken=w;speak(w,e.uk?1:2)}
+  return;
+ }
+ if(g.phase=='hint'){
+  const cue=pickCue(e);
+  el.innerHTML=hdr+`<div class="bb">${topBar}<div class="bbhero"><h1 class="hw">${esc(e.w)}</h1>${phHtml}
+   ${cue?`<div class="bbhint" data-say="${esc(cue.say)}"><div class="hl"><span>${esc(cue.label)}</span><span>🔊 朗读</span></div><div class="e">${hl(cue.en,e.w)}</div></div>`:`<div class="bbhint"><div class="hl"><span>暂无例句提示</span></div><div class="e" style="color:var(--sub);font-size:14px">可直接点下方查看释义</div></div>`}
+  </div></div>
+   <div class="bbbtns c2">
+    <button class="b-know" data-act="bbHintOk">想起来了<small>稍后再考一次</small></button>
+    <button class="b-fgt" data-act="bbForget">还是不会<small>直接看释义</small></button>
+   </div>
+   <div class="bbfoot"><span>通过语境回忆，避免死记中文</span><button data-act="detail" data-w="${esc(w)}">查看完整词条</button></div>`;
+  return;
+ }
+ /* phase === 'ans' 释义与语境强化页 */
+ const ex=e.x[0]||e.s[0];
+ const ansHtml=`<div class="bbans">
+  <div class="bbbox">${e.t.map(t=>`<div class="mean">${t[0]?`<span class="pos">${esc(t[0])}.</span>`:''}<span class="cn">${esc(t[1])}</span>${t[2]?`<div class="en">${esc(t[2])}</div>`:''}</div>`).join('')}</div>
+  ${ex?`<div><div class="bbsec">${e.x[0]?'真题例句（点击朗读）':'例句（点击朗读）'}</div><div class="bbbox"><div class="ex" data-say="${esc(ex[0])}"><div class="e">${hl(ex[0],e.w)}</div>${ex[1]?`<div class="c">${esc(ex[1])}</div>`:''}${ex[2]?`<div class="s">${esc(ex[2])}</div>`:''}</div></div></div>`:''}
+  ${e.p.length?`<div><div class="bbsec">固定搭配</div><div class="bbbox">${e.p.slice(0,3).map(p=>`<div class="phr"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div></div>`:''}
+  ${e.r.length?`<div><div class="bbsec">同根派生</div><div class="bbbox" style="padding:10px 14px"><div class="rel">${e.r.slice(0,4).map(r=>`<b style="font-family:var(--serif)">${esc(r[0])}</b><i>${esc(r[1])}</i><span>${esc(r[2])}</span>`).join('')}</div></div></div>`:''}
+  ${e.m?`<div class="mem">💡 ${esc(e.m)}</div>`:''}
+ </div>`;
+ const passed=g.lastAct!=='forget'&&pg>=nd;
+ const actBtns=g.lastAct=='forget'
+  ? `<div class="bbbtns c1"><button class="b-pri" data-act="bbNextCard">记住了，继续下一词<small>稍后会在本组内再次抽查</small></button></div>`
+  : `<div class="bbbtns c2"><button class="b-fgt" data-act="bbWrong">记错了<small>打回本组重背</small></button><button class="b-pri" data-act="bbNextCard">${passed?'本组通关 · 下一词':'下一个'}<small>${passed?'按遗忘曲线安排复习':'本组内继续巩固'}</small></button></div>`;
+ el.innerHTML=hdr+`<div class="bb">${topBar}<div class="bbhero ans"><h1 class="hw">${esc(e.w)}</h1>${phHtml}</div>${ansHtml}</div>${actBtns}
+  <div class="bbfoot"><span>${g.lastAct=='forget'?'先结合例句理解，几词后马上复现':'核对释义，想偏了就点「记错了」'}</span><button data-act="detail" data-w="${esc(w)}">完整词条</button></div>`;
 }
 $('#cp').addEventListener('scroll',()=>{if(st.ui.mode=='list')listScroll=$('#cp').scrollTop});
-/* 列表左滑手势（防垂直滚动误触 + 防系统右边缘返回冲突） */
+/* 列表左滑手势 */
 (()=>{
  let sw=null;
  const cp=$('#cp');
@@ -407,37 +628,47 @@ $('#cp').addEventListener('scroll',()=>{if(st.ui.mode=='list')listScroll=$('#cp'
  },{passive:false});
  const finish=()=>{
   if(!sw)return;
-  const cur=sw;sw=null;
-  if(cur.lock===1){
-   const th=Math.min(96,Math.max(72,cur.wrap.clientWidth*0.28));
-   const dt=Math.max(1,Date.now()-cur.st),vel=Math.abs(cur.dx)/dt;
-   if(Math.abs(cur.dx)>=th||(cur.dx<-48&&vel>0.48)){
-    dismissWord(cur.w,cur.wrap);
-   }else{
-    cur.row.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';
-    cur.row.style.transform='';
-    cur.bg.style.opacity='0';
-   }
+  const curSw=sw;sw=null;
+  if(curSw.lock===1){
+   const th=Math.min(96,Math.max(72,curSw.wrap.clientWidth*0.28));
+   const dt=Math.max(1,Date.now()-curSw.st),vel=Math.abs(curSw.dx)/dt;
+   if(Math.abs(curSw.dx)>=th||(curSw.dx<-48&&vel>0.48))dismissWord(curSw.w,curSw.wrap);
+   else{curSw.row.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';curSw.row.style.transform='';curSw.bg.style.opacity='0'}
    setTimeout(()=>{swiping=false},80);
   }
  };
  cp.addEventListener('touchend',finish,{passive:true});
  cp.addEventListener('touchcancel',finish,{passive:true});
 })();
-/* 进度 */
-function prog(){const row=(k)=>{const t=SCN[k],n=W.filter(e=>(k=='all'||e[k])&&st.known[e.w]).length;return `<div class="card stat"><div class="t"><span>${SC[k]}</span><b>${n} / ${t}</b></div><div class="pg"><i style="width:${t?n/t*100:0}%"></i></div></div>`};
- $('#gpi').innerHTML=`<h2>学习进度</h2><p class="s">记录（含刷词断点）保存在本设备浏览器中，换设备前请先导出。</p>${['h6','h4','six','c4','all'].map(row).join('')}<div class="card stat"><div class="t"><span>收藏</span><b>${Object.keys(st.star).length}</b></div></div>
- <div class="btns"><button data-act="exp">导出进度</button><button data-act="imp">导入进度</button><button data-act="rst">清空进度</button></div>`}
+/* 进度页 */
+function prog(){
+ const dueAll=getDueWords('all').length,srsAll=W.filter(e=>!st.known[e.w]&&st.srs[e.w]).length,knownAll=W.filter(e=>st.known[e.w]).length;
+ const row=(k)=>{
+  const t=SCN[k],kn=W.filter(e=>inScope(e,k)&&st.known[e.w]).length,sr=W.filter(e=>inScope(e,k)&&!st.known[e.w]&&st.srs[e.w]).length;
+  return `<div class="card stat"><div class="t"><span>${SC[k]}</span><b>${kn} <small style="font:400 12px var(--sans);color:var(--ac)">+${sr}复习中</small> / ${t}</b></div>
+   <div class="pg"><i style="width:${t?kn/t*100:0}%"></i><i class="srs" style="width:${t?sr/t*100:0}%"></i></div></div>`;
+ };
+ $('#gpi').innerHTML=`<h2>学习进度</h2><p class="s">艾宾浩斯复习计划、已掌握词与刷词断点保存在本机浏览器中，换设备前请先导出。</p>
+  <div class="kpi">
+   <div class="card"><div class="n" style="color:var(--amb)">${dueAll}</div><div class="l">今日待复习</div></div>
+   <div class="card"><div class="n" style="color:var(--ac)">${srsAll}</div><div class="l">复习队列中</div></div>
+   <div class="card"><div class="n" style="color:var(--jade)">${knownAll}</div><div class="l">已彻底掌握</div></div>
+  </div>
+  ${dueAll?`<div class="btns" style="margin:0 0 14px"><button class="pri" data-act="goReview">去复习到期词 (${dueAll})</button></div>`:''}
+  ${['h6','h4','six','c4','all'].map(row).join('')}
+  <div class="card stat"><div class="t"><span>收藏</span><b>${Object.keys(st.star).length}</b></div></div>
+  <div class="btns"><button data-act="exp">导出进度</button><button data-act="imp">导入进度</button><button data-act="rst">清空进度</button></div>`;
+}
 /* 事件 */
-document.addEventListener('click',ev=>{const t=ev.target.closest('button,.ex,[data-act="rev"]');if(!t)return;const d=t.dataset;
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,.ex,.bbhint,[data-act="rev"]');if(!t)return;const d=t.dataset;
  if(d.tab){document.body.dataset.tab=d.tab;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b==t));
-  if(d.tab=='cards')renderStudy(false);if(d.tab=='prog')prog();if(d.tab=='lib'){close();apply()}return}
+  if(d.tab=='cards'){lastSpoken='';renderStudy(false)}if(d.tab=='prog')prog();if(d.tab=='lib'){close();apply()}return}
  if(d.sc){scope=d.sc;st.ui.scope=scope;save();apply();return}
  if(d.srt){sort=d.srt;st.ui.sort=sort;save();apply();return}
  if(d.stt){status=d.stt;apply();return}
- if(d.ssc){scope=d.ssc;st.ui.scope=scope;save();flip=false;listScroll=0;renderStudy(false);return}
- if(d.ssrt){sort=d.ssrt;st.ui.sort=sort;save();const s=getSess(false);if(sessStats(s).done===0)getSess(true);renderStudy(false);return}
- if(d.mode){st.ui.mode=d.mode;save();flip=false;renderStudy(false);return}
+ if(d.ssc){scope=d.ssc;st.ui.scope=scope;save();listScroll=0;lastSpoken='';renderStudy(false);return}
+ if(d.ssrt){sort=d.ssrt;st.ui.sort=sort;save();const s=getSess(false);if(sessStats(s).ok===0)getSess(true);renderStudy(false);return}
+ if(d.mode){st.ui.mode=d.mode;save();lastSpoken='';renderStudy(false);return}
  if(d.i!=null){open(+d.i);return}
  if(d.sp){ev.stopPropagation();speak(d.sp,d.t);return}
  if(d.say){tts(d.say,2);return}
@@ -445,35 +676,59 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,.ex,[da
  if(a=='close'){history.back();return}
  if(a=='mclose'){closeModal();return}
  if(a=='detail'){ev.stopPropagation();openModal(d.w);return}
- if(a=='mstar'&&modalW){toggle('star',modalW);openModal(modalW);return}
- if(a=='mknown'&&modalW){toggle('known',modalW);const s=st.sess[scope];if(s&&s.words.includes(modalW)){if(st.known[modalW])s.res[modalW]=1;else delete s.res[modalW];save();renderStudy(true)}openModal(modalW);return}
+ if(a=='mstar'&&modalW){toggle('star',modalW);openModal(modalW);if(document.body.dataset.tab=='cards')renderStudy(true);return}
+ if(a=='mknown'&&modalW){toggle('known',modalW);const s=st.sess[scope];if(s&&s.words.includes(modalW)){if(st.known[modalW])s.res[modalW]=1;else delete s.res[modalW];save()}if(document.body.dataset.tab=='cards')renderStudy(true);openModal(modalW);return}
  if(a=='prev'){open(cur-1,false);return}if(a=='next'){open(cur+1,false);return}
  if(a=='star'||a=='known'){toggle(a=='star'?'star':'known',list[cur].w);const e=list[cur];$('.bar').outerHTML=bar(e);const r=document.querySelector(`.row[data-i="${cur}"]`);if(r)r.outerHTML=rowH(e,cur);return}
+ /* 不背精学动作 */
+ if(a=='bbKnow'){bbdcAction('know');return}
+ if(a=='bbFuzzy'){bbdcAction('fuzzy');return}
+ if(a=='bbHintOk'){bbdcAction('hintok');return}
+ if(a=='bbForget'){bbdcAction('forget');return}
+ if(a=='bbWrong'){bbdcAction('wrong');return}
+ if(a=='bbNextCard'){bbdcAction('next');return}
+ if(a=='bbMaster'){bbdcAction('master');return}
+ if(a=='bbStar'){const g=getBbdcGroup(false),w=g.queue[0];if(w){toggle('star',w);renderStudy(false)}return}
+ if(a=='bbSpk'){st.ui.autoSpk=st.ui.autoSpk?0:1;save();renderStudy(false);return}
+ if(a=='bbSize'){const arr=[10,15,20];st.ui.gsize=arr[(arr.indexOf(st.ui.gsize)+1)%arr.length];save();const g=getBbdcGroup(false);if(g.done.length===0&&Object.values(g.prog||{}).every(v=>!v))buildBbdcGroup('mix');renderStudy(false);return}
+ if(a=='bbRev'){buildBbdcGroup('rev');renderStudy(false);return}
+ if(a=='bbNext'){buildBbdcGroup('mix');renderStudy(false);return}
+ if(a=='bbNew'){const g=getBbdcGroup(false);if(g.queue.length>0&&!confirm(`本组还有 ${g.queue.length} 个词未通关，确定换一组吗？`))return;buildBbdcGroup('mix');renderStudy(false);return}
+ if(a=='goReview'){st.ui.mode='bbdc';save();document.body.dataset.tab='cards';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab=='cards'));if(!getDueWords(scope).length)scope='all';buildBbdcGroup('rev');renderStudy(false);return}
+ /* 列表快刷动作 */
  if(a=='thide'){st.ui.hide=st.ui.hide?0:1;save();rev={};renderStudy(true);return}
  if(a=='undo'){undoDismiss();return}
  if(a=='rev'){if(swiping||ev.target.closest('button'))return;const w=d.w;if(!st.ui.hide)return;rev[w]=!rev[w];const s=getSess(false),idx=s.words.indexOf(w),wrap=t.closest('.lwrap');if(wrap&&idx>=0)wrap.outerHTML=listRowHtml(w,idx);return}
  if(a=='lyes'){dismissWord(d.w,t.closest('.lwrap'));return}
- if(a=='cyes'||a=='cno'){
-  const s=getSess(false),w=s.words[s.qi];
-  if(w){if(a=='cyes'){s.res[w]=1;st.known[w]=1}else{s.res[w]=0;delete st.known[w]}s.qi=nextUndoneIdx(s,s.qi+1);save()}
-  flip=false;renderStudy(false);return;
- }
- if(a=='cprev'){const s=getSess(false);if(s.qi>0){s.qi--;const w=s.words[s.qi];if(s.res[w]===1)delete st.known[w];delete s.res[w];save();flip=false;renderStudy(false)}return}
- if(a=='retry'){const s=getSess(false),unk=s.words.filter(w=>s.res[w]===0);if(unk.length){makeSess(unk);listScroll=0;renderStudy(false)}return}
  if(a=='nextbatch'||a=='newbatch'){
   const s=getSess(false),stInfo=sessStats(s);
   if(stInfo.rem>0&&!confirm(`当前这组还有 ${stInfo.rem} 个未标为已会，确定换一批新词吗？（未会词仍留在词库中）`))return;
   getSess(true);listScroll=0;renderStudy(false);return;
  }
+ /* 导入/导出/清空 */
  if(a=='exp'){const b=new Blob([JSON.stringify(st)],{type:'application/json'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='cet6-progress.json';l.click();return}
- if(a=='imp'){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const o=JSON.parse(await i.files[0].text());Object.assign(st.known,o.known||{});Object.assign(st.star,o.star||{});if(o.sess)Object.assign(st.sess,o.sess);save();prog();apply()}catch(_){alert('文件格式不对，请选择导出的 cet6-progress.json')}};i.click();return}
- if(a=='rst'&&confirm('确定清空所有已掌握、收藏和刷词断点记录吗？此操作无法撤销。')){st.known={};st.star={};st.sess={};save();prog();apply()}});
+ if(a=='imp'){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const o=JSON.parse(await i.files[0].text());Object.assign(st.known,o.known||{});Object.assign(st.star,o.star||{});if(o.srs)Object.assign(st.srs,o.srs);if(o.sess)Object.assign(st.sess,o.sess);if(o.study)Object.assign(st.study,o.study);save();prog();apply()}catch(_){alert('文件格式不对，请选择导出的 cet6-progress.json')}};i.click();return}
+ if(a=='rst'&&confirm('确定清空所有已掌握、复习计划、收藏和刷词断点记录吗？此操作无法撤销。')){st.known={};st.star={};st.srs={};st.sess={};st.study={};save();prog();apply()}});
 $('#q').oninput=apply;
 document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;
  if(e.key=='Escape'&&$('#dm').classList.contains('open')){closeModal();return}
  const tab=document.body.dataset.tab;
  if(tab=='lib'){if(e.key=='ArrowDown'||e.key=='j'){open(cur+1,false);e.preventDefault()}if(e.key=='ArrowUp'||e.key=='k'){open(cur-1,false);e.preventDefault()}}
- if(tab=='cards'&&st.ui.mode=='card'){if(e.key==' '){flip=!flip;renderStudy(false);e.preventDefault()}if(e.key=='ArrowRight')$('[data-act=cyes]')?.click();if(e.key=='ArrowLeft')$('[data-act=cno]')?.click();if(e.key=='Backspace')$('[data-act=cprev]')?.click()}});
+ if(tab=='cards'&&st.ui.mode=='bbdc'){
+  const g=st.study[scope];if(!g||!g.queue||!g.queue.length)return;
+  if(g.phase=='ask'){
+   if(e.key=='1'||e.key=='ArrowRight'){bbdcAction('know');e.preventDefault()}
+   if(e.key=='2'||e.key==' '){bbdcAction('fuzzy');e.preventDefault()}
+   if(e.key=='3'||e.key=='ArrowLeft'){bbdcAction('forget');e.preventDefault()}
+  }else if(g.phase=='hint'){
+   if(e.key=='1'||e.key=='ArrowRight'){bbdcAction('hintok');e.preventDefault()}
+   if(e.key=='3'||e.key=='ArrowLeft'){bbdcAction('forget');e.preventDefault()}
+  }else if(g.phase=='ans'){
+   if(e.key==' '||e.key=='Enter'||e.key=='ArrowRight'){bbdcAction('next');e.preventDefault()}
+   if((e.key=='Backspace'||e.key=='ArrowLeft')&&g.lastAct!='forget'){bbdcAction('wrong');e.preventDefault()}
+  }
+ }});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+updateDueBadge();
 apply();
 </script></body></html>
