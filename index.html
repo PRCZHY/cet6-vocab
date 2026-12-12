@@ -127,7 +127,8 @@ body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
 .lcard{background:var(--sf);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
 .lwrap{position:relative;overflow:hidden;border-bottom:1px solid var(--line);transition:height .22s ease,opacity .2s ease,border-width .2s ease}
 .lwrap:last-child{border-bottom:0}
-.lbg{position:absolute;inset:0;background:var(--jade);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:20px;font-weight:600;font-size:14px;gap:6px;opacity:0;pointer-events:none;user-select:none}
+.lbg{position:absolute;inset:0;background:var(--jade);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding:0 20px;font-weight:600;font-size:14px;gap:6px;opacity:0;pointer-events:none;user-select:none}
+.lbg.r{background:var(--ac);justify-content:flex-start}
 .lrow{position:relative;z-index:1;background:var(--sf);display:flex;align-items:flex-start;gap:10px;padding:13px 14px;touch-action:pan-y;will-change:transform}
 .lnum{font:600 12px var(--sans);color:var(--sub);min-width:22px;padding-top:5px;text-align:right;flex:none;opacity:.7}
 .lmain{flex:1;min-width:0;cursor:pointer}
@@ -183,6 +184,7 @@ body[data-tab=cards] #cp,body[data-tab=prog] #gp{display:block}
  .inner{padding:14px 14px 84px}.lrow{padding:12px 12px}.lw{font-size:18px}.bb{padding:16px 16px 18px;min-height:330px}
  #toast{bottom:76px}
 }
+@media(pointer:coarse){.linfo{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body data-tab="lib">
 <div id="app">
@@ -470,7 +472,7 @@ function dismissWord(w,wrap){
  showToast(`已标为已会 <b>${esc(w)}</b>`);
  if(wrap){
   const row=wrap.querySelector('.lrow'),bg=wrap.querySelector('.lbg');
-  if(bg){bg.style.opacity='1';bg.textContent='✓ 已标为已会'}
+  if(bg){bg.classList.remove('r');bg.style.opacity='1';bg.textContent='✓ 已标为已会'}
   if(row){row.style.transition='transform .18s ease-out';row.style.transform='translate3d(-105%,0,0)'}
   wrap.style.height=wrap.offsetHeight+'px';
   wrap.offsetHeight;
@@ -529,7 +531,7 @@ function renderStudy(keepScroll){
    return;
   }
   el.innerHTML=hdr+`<div class="lcard">${rows.join('')}</div>`+
-   `<div class="lbanner"><span style="font-size:13px;color:var(--sub)">← 左滑词块标为已会并移出，剩下的就是不会的（进度自动保存）</span><div class="btns" style="margin:0"><button class="pri" data-act="nextbatch">下一组</button></div></div>`;
+   `<div class="lbanner"><span style="font-size:13px;color:var(--sub)">点击看汉译 · 右滑看详情 · 左滑标为已会并移出</span><div class="btns" style="margin:0"><button class="pri" data-act="nextbatch">下一组</button></div></div>`;
   if(prevTop)$('#cp').scrollTop=prevTop;
   return;
  }
@@ -597,7 +599,7 @@ function renderStudy(keepScroll){
   <div class="bbfoot"><span>${g.lastAct=='forget'?'先结合例句理解，几词后马上复现':'核对释义，想偏了就点「记错了」'}</span><button data-act="detail" data-w="${esc(w)}">完整词条</button></div>`;
 }
 $('#cp').addEventListener('scroll',()=>{if(st.ui.mode=='list')listScroll=$('#cp').scrollTop});
-/* 列表左滑手势 */
+/* 列表双向滑动手势（左滑标为已会移出 · 右滑打开完整详情） */
 (()=>{
  let sw=null;
  const cp=$('#cp');
@@ -605,9 +607,7 @@ $('#cp').addEventListener('scroll',()=>{if(st.ui.mode=='list')listScroll=$('#cp'
   if(st.ui.mode!='list'||ev.touches.length!==1)return;
   const row=ev.target.closest('.lrow');
   if(!row||ev.target.closest('.lspk,.linfo,.lbtn'))return;
-  const t=ev.touches[0];
-  if(t.clientX>innerWidth-18)return;
-  const wrap=row.closest('.lwrap');
+  const t=ev.touches[0],wrap=row.closest('.lwrap');
   sw={wrap,row,bg:wrap.querySelector('.lbg'),w:wrap.dataset.lw,sx:t.clientX,sy:t.clientY,dx:0,st:Date.now(),lock:0};
  },{passive:true});
  cp.addEventListener('touchmove',ev=>{
@@ -615,7 +615,13 @@ $('#cp').addEventListener('scroll',()=>{if(st.ui.mode=='list')listScroll=$('#cp'
   const t=ev.touches[0],dx=t.clientX-sw.sx,dy=t.clientY-sw.sy;
   if(sw.lock===0){
    if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){sw.lock=-1;return}
-   if(dx<-10&&Math.abs(dx)>Math.abs(dy)*1.2){sw.lock=1;sw.row.style.transition='none';swiping=true}
+   if(dx<-10&&Math.abs(dx)>Math.abs(dy)*1.2){
+    if(sw.sx>innerWidth-18){sw.lock=-1;return}
+    sw.lock=1;sw.bg.classList.remove('r');sw.row.style.transition='none';swiping=true;
+   }else if(dx>10&&Math.abs(dx)>Math.abs(dy)*1.2){
+    if(sw.sx<18){sw.lock=-1;return}
+    sw.lock=2;sw.bg.classList.add('r');sw.row.style.transition='none';swiping=true;
+   }
   }
   if(sw.lock===1){
    ev.preventDefault();
@@ -624,21 +630,36 @@ $('#cp').addEventListener('scroll',()=>{if(st.ui.mode=='list')listScroll=$('#cp'
    sw.row.style.transform=`translate3d(${x}px,0,0)`;
    sw.bg.style.opacity=String(Math.min(1,Math.abs(x)/th));
    sw.bg.textContent=Math.abs(x)>=th?'✓ 松手标为已会':'← 左滑标为已会';
+  }else if(sw.lock===2){
+   ev.preventDefault();
+   const th=Math.min(90,Math.max(64,sw.wrap.clientWidth*0.24));
+   const raw=Math.max(0,dx),x=raw<=th?raw:th+(raw-th)*0.35;
+   sw.dx=raw;
+   sw.row.style.transform=`translate3d(${x}px,0,0)`;
+   sw.bg.style.opacity=String(Math.min(1,raw/th));
+   sw.bg.textContent=raw>=th?'松手查看详情 →':'右滑查看详情 →';
   }
  },{passive:false});
- const finish=()=>{
+ const finish=(canceled)=>{
   if(!sw)return;
   const curSw=sw;sw=null;
-  if(curSw.lock===1){
-   const th=Math.min(96,Math.max(72,curSw.wrap.clientWidth*0.28));
+  if(curSw.lock===1||curSw.lock===2){
    const dt=Math.max(1,Date.now()-curSw.st),vel=Math.abs(curSw.dx)/dt;
-   if(Math.abs(curSw.dx)>=th||(curSw.dx<-48&&vel>0.48))dismissWord(curSw.w,curSw.wrap);
-   else{curSw.row.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';curSw.row.style.transform='';curSw.bg.style.opacity='0'}
+   const reset=()=>{curSw.row.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';curSw.row.style.transform='';curSw.bg.style.opacity='0'};
+   if(!canceled&&curSw.lock===1){
+    const th=Math.min(96,Math.max(72,curSw.wrap.clientWidth*0.28));
+    if(Math.abs(curSw.dx)>=th||(curSw.dx<-48&&vel>0.48))dismissWord(curSw.w,curSw.wrap);
+    else reset();
+   }else if(!canceled&&curSw.lock===2){
+    const th=Math.min(90,Math.max(64,curSw.wrap.clientWidth*0.24));
+    reset();
+    if(curSw.dx>=th||(curSw.dx>42&&vel>0.45))openModal(curSw.w);
+   }else reset();
    setTimeout(()=>{swiping=false},80);
   }
  };
- cp.addEventListener('touchend',finish,{passive:true});
- cp.addEventListener('touchcancel',finish,{passive:true});
+ cp.addEventListener('touchend',()=>finish(false),{passive:true});
+ cp.addEventListener('touchcancel',()=>finish(true),{passive:true});
 })();
 /* 进度页 */
 function prog(){
